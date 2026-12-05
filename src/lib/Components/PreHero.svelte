@@ -20,10 +20,10 @@
 				d'activité...
 				<br /><br />Passionné par la vie locale, il adore découvrir et partager les événements qui
 				animent son territoire.
-				<br /><br />Si toi aussi tu souhaites vivre pleinement ta région, télécharge l'application Le Poilu et ne manque
-				plus jamais un événement près de chez toi !
+				<br /><br />Si vous aussi vous souhaitez vivre pleinement votre région, téléchargez l'application Le Poilu et ne manquez
+				plus jamais un événement près de chez vous !
 			</p>
-			<a class="btn-link-app" href="/Telecharger">Télécharge Le Poilu</a>
+			<a class="btn-link-app" href="/Telecharger">Télécharger Le Poilu</a>
 		</div>
 	</div>
 </div>

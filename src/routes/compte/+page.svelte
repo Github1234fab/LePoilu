@@ -253,7 +253,7 @@
 			<!-- Not Logged In State -->
 			<div class="login-card" in:fade>
 				<h1>Bienvenue sur Le Poilu</h1>
-				<p class="subtitle">Connecte-toi pour gérer tes annonces et ton espace.</p>
+				<p class="subtitle">Connectez-vous pour gérer vos annonces et votre espace.</p>
 
 				{#if errorMessage}
 					<div class="error-message">
@@ -273,8 +273,8 @@
 					<div class="auth-form">
 						<h3>Réinitialiser le mot de passe</h3>
 						<p class="small-text">
-							Entre ton email pour recevoir un lien de réinitialisation. (Pense à vérifier les
-							spams de ta boîte mail)
+							Entrez votre email pour recevoir un lien de réinitialisation. (Pensez à vérifier les
+							spams de votre boîte mail)
 						</p>
 
 						<div class="input-group">
@@ -302,7 +302,7 @@
 						{#if isRegistering}
 							<div class="input-group">
 								<i class="fa-solid fa-user input-icon"></i>
-								<input type="text" placeholder="Ton Nom" bind:value={name} required />
+								<input type="text" placeholder="Votre Nom" bind:value={name} required />
 							</div>
 						{/if}
 
@@ -543,7 +543,7 @@
 										<div class="header-text">
 											<span class="box-pill agenda-pill">PUBLICATION</span>
 											<h2>Agenda & Événements</h2>
-											<p class="box-subtitle">Gère tes annonces et ta visibilité locale</p>
+											<p class="box-subtitle">Gérez vos annonces et votre visibilité locale</p>
 										</div>
 										
 										<div class="header-stats">
@@ -597,8 +597,8 @@
 									<div class="pro-badge">ESPACE PRO</div>
 									<div class="cta-inner">
 										<div class="cta-text">
-											<h3>Booste ton commerce local</h3>
-											<p>Rejoins Le Carnet et propose des offres exclusives à la tribu du Poilu.</p>
+											<h3>Boostez votre commerce local</h3>
+											<p>Rejoignez Le Carnet et proposez des offres exclusives à la tribu du Poilu.</p>
 										</div>
 										<a href="/carnet/rejoindre" class="btn-cta-pro">
 											En savoir plus <i class="fa-solid fa-arrow-right"></i>
@@ -613,7 +613,7 @@
 								<div class="header-text">
 									<span class="box-pill fav-pill">MES FAVORIS</span>
 									<h2>Mes Vitrines locales</h2>
-									<p class="box-subtitle">Tes commerces coups de cœur</p>
+									<p class="box-subtitle">Vos commerces coups de cœur</p>
 								</div>
 							</header>
 
@@ -628,7 +628,7 @@
 											<HeartIcon size={48} />
 										</div>
 										<h4>Aucun favori</h4>
-										<p>Ajoute des vitrines à tes favoris pour les retrouver ici.</p>
+										<p>Ajoutez des vitrines à vos favoris pour les retrouver ici.</p>
 										<a href="/carnet" class="btn-primary mini-btn">Explorer le Carnet</a>
 									</div>
 								{:else}
@@ -667,8 +667,8 @@
 						<div class="apps-promo-card">
 							<div class="promo-content">
 								<div class="promo-text">
-									<h4>Tes favoris partout</h4>
-									<p>Retrouve tes Vitrines et ton Agenda favoris sur l'application mobile Le Poilu.</p>
+									<h4>Vos favoris partout</h4>
+									<p>Retrouvez vos Vitrines et votre Agenda favoris sur l'application mobile Le Poilu.</p>
 								</div>
 								<div class="promo-links">
 									<a href="/Telecharger" class="btn-secondary small">Télécharger l'app</a>

@@ -7,9 +7,9 @@
     <div class="bp-container">
         <header class="section-header">
             <span class="badge">LES VITRINES LOCALES</span>
-            <h2 class="section-title">Profite des offres exclusives de tes commerçants locaux.</h2>
+            <h2 class="section-title">Profitez des offres exclusives de vos commerçants locaux.</h2>
             <p class="section-desc">
-                Consulte les vitrines du Poilu, et présente l'appli en caisse pour en profiter !
+                Consultez les vitrines du Poilu, et présentez l'appli en caisse pour en profiter !
             </p>
         </header>
 
@@ -45,7 +45,7 @@
 
         <div class="bp-cta-group">
             <a href="/carnet" class="btn-bp">
-                Découvre toutes les Vitrines
+                Découvrez toutes les Vitrines
                 <div class="icon-arrow"><ChevronRightIcon /></div>
             </a>
             
@@ -53,7 +53,7 @@
                 <a href="/carnet/rejoindre" class="cta-card card-shop">
                     <span class="card-icon">🏪</span>
                     <span class="card-title">Création de vitrine</span>
-                    <span class="card-desc">Crée ta vitrine locale et publie tes pépites</span>
+                    <span class="card-desc">Créez votre vitrine locale et publiez vos pépites</span>
                     <span class="card-cta">C'est parti ! →</span>
                 </a>
             </div>

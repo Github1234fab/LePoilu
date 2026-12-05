@@ -17,6 +17,8 @@
 		category: '',
 		date: '',
 		time: '',
+		// Contact (for guest submissions)
+		contactEmail: '',
 		// Paid fields
 		image: null,
 		ticketingUrl: '',
@@ -174,6 +176,28 @@
 	let error = null;
 	let uploadProgress = null; // Track upload status
 	let auth, db, storage; // Local instances
+	let isLoggedIn = false;
+	let showSuccessModal = false;
+	let submittedTitle = '';
+
+	function resetForm() {
+		ad = {
+			title: '',
+			description: '',
+			location: '',
+			municipality: '',
+			category: '',
+			date: '',
+			time: '',
+			contactEmail: '',
+			image: null,
+			ticketingUrl: '',
+			advertiserUrl: '',
+			customStartTime: '',
+			customEndTime: ''
+		};
+		showSuccessModal = false;
+	}
 
 	onMount(() => {
 		const firebase = initFirebase();
@@ -184,7 +208,7 @@
 
 			// Listen for auth state changes
 			auth.onAuthStateChanged((user) => {
-				// No longer pre-filling ad.email as field is removed
+				isLoggedIn = !!(user && !user.isAnonymous);
 			});
 		} else {
 			error = 'Erreur de configuration Firebase. Vérifiez la console.';
@@ -249,7 +273,7 @@
 				date: ad.date,
 				horaire:
 					ad.time === 'Personnalisé' ? `${ad.customStartTime} - ${ad.customEndTime}` : ad.time,
-				contact: user.email || 'guest@lepoilu.fr',
+				contact: (user && !user.isAnonymous ? user.email : ad.contactEmail.trim()) || 'guest@lepoilu.fr',
 				contactPhone: '',
 				userId: user.uid,
 				status: 'pending',
@@ -287,8 +311,9 @@
 				if (isFromApp) {
 					window.location.href = `/succes?from_app=true&type=${plan}`;
 				} else {
-					alert('Évènement envoyé pour validation !');
-					window.location.href = '/compte';
+					submittedTitle = ad.title;
+					showSuccessModal = true;
+					loading = false;
 				}
 				return;
 			}
@@ -390,22 +415,42 @@
 	<div class="content-wrapper">
 		<header class="header-section" in:fly={{ y: -20, duration: 800 }}>
 			<h1 class="title-responsive">
-				Publication d'évènement <span class="highlight">{plan === 'free' ? 'Gratuite' : 'Premium'}</span>
+				Publication d'événement <span class="highlight">Gratuite</span>
 			</h1>
 			<p class="subtitle-responsive">
-				{#if plan === 'free'}
-					Partage ton évènement avec la communauté.
-				{:else}
-					Booste ta visibilité avec un évènement Pro.
-				{/if}
+				Partagez votre événement gratuitement avec la communauté de l'Ouest Lyonnais.
 			</p>
 		</header>
+
+		{#if !isLoggedIn}
+			<div class="optional-login-banner" in:fade={{ duration: 400 }}>
+				<span>
+					<i class="fa-solid fa-user-check"></i>
+					Vous publiez régulièrement ? Connectez-vous pour retrouver et gérer vos annonces.
+				</span>
+				<a href="/compte?redirect=%2Fpublier%3Fplan%3Dpremium" class="optional-login-link">
+					Se connecter
+				</a>
+			</div>
+		{/if}
 
 		<form
 			class="form-card shadow-lg"
 			on:submit|preventDefault={handleSubmit}
 			in:fade={{ duration: 600, delay: 200 }}
 		>
+			{#if !isLoggedIn}
+				<div class="form-group">
+					<label for="contactEmail">Votre email de contact *</label>
+					<input
+						type="email"
+						id="contactEmail"
+						bind:value={ad.contactEmail}
+						placeholder="Ex: contact@votre-association.fr"
+						required
+					/>
+				</div>
+			{/if}
 			<!-- Common Fields -->
 			<div class="form-group">
 				<label for="title">Titre de l'évènement *</label>
@@ -424,7 +469,7 @@
 					id="description"
 					bind:value={ad.description}
 					rows="5"
-					placeholder="Détails de ton évènement..."
+					placeholder="Détails de votre évènement..."
 				></textarea>
 			</div>
 
@@ -488,63 +533,54 @@
 				{/if}
 			</div>
 
-			<!-- Paid Only Fields -->
-			{#if plan !== 'free'}
-				<div class="premium-fields" in:fly={{ y: 20, duration: 400 }}>
-					<div class="premium-banner">
-						<i class="fa-solid fa-star"></i> Options Premium
-					</div>
+			<!-- Media & Links Fields -->
+			<div class="premium-fields" in:fly={{ y: 20, duration: 400 }}>
+				<div class="premium-banner">
+					<i class="fa-solid fa-image"></i> Visuel et liens (optionnels)
+				</div>
 
+				<div class="form-group">
+					<label for="image">Image de couverture</label>
+					<div class="upload-area">
+						<input type="file" id="image" on:change={handleImageUpload} accept="image/*" />
+						<div class="upload-placeholder">
+							<i class="fa-solid fa-cloud-arrow-up"></i>
+							<span>{ad.image ? ad.image.name : 'Cliquez ou glissez votre image'}</span>
+						</div>
+					</div>
+				</div>
+
+				<div class="grid-2">
 					<div class="form-group">
-						<label for="image">Image de couverture</label>
-						<div class="upload-area">
-							<input type="file" id="image" on:change={handleImageUpload} accept="image/*" />
-							<div class="upload-placeholder">
-								<i class="fa-solid fa-cloud-arrow-up"></i>
-								<span>{ad.image ? ad.image.name : 'Clique ou glisse ton image'}</span>
-							</div>
+						<label for="ticketing">Lien vers la billetterie</label>
+						<div class="url-input-group">
+							<span class="url-prefix">https://</span>
+							<input
+								type="text"
+								id="ticketing"
+								bind:value={ad.ticketingUrl}
+								placeholder="vos-billets.com"
+							/>
 						</div>
 					</div>
-
-					<div class="grid-2">
-						<div class="form-group">
-							<label for="ticketing">Lien vers la billetterie</label>
-							<div class="url-input-group">
-								<span class="url-prefix">https://</span>
-								<input
-									type="text"
-									id="ticketing"
-									bind:value={ad.ticketingUrl}
-									placeholder="vos-billets.com"
-								/>
-							</div>
-						</div>
-						<div class="form-group">
-							<label for="advertiser">Lien vers l'annonceur</label>
-							<div class="url-input-group">
-								<span class="url-prefix">https://</span>
-								<input
-									type="text"
-									id="advertiser"
-									bind:value={ad.advertiserUrl}
-									placeholder="ton-site.com"
-								/>
-							</div>
+					<div class="form-group">
+						<label for="advertiser">Lien vers l'annonceur</label>
+						<div class="url-input-group">
+							<span class="url-prefix">https://</span>
+							<input
+								type="text"
+								id="advertiser"
+								bind:value={ad.advertiserUrl}
+								placeholder="votre-site.com"
+							/>
 						</div>
 					</div>
 				</div>
-			{/if}
-
-			{#if plan === 'free'}
-				<div class="free-plan-note">
-					<i class="fa-solid fa-image"></i>
-					<span>Ton annonce sera accompagnée du logo du Poilu.</span>
-				</div>
-			{/if}
+			</div>
 
 			<p class="disclaimer-text">
-				<i class="fa-solid fa-circle-info"></i> Vérifie bien tes informations avant de valider. Une
-				fois soumis, ton évènement sera relu par notre équipe de modération avant d'être publié.
+				<i class="fa-solid fa-circle-info"></i> Vérifiez bien vos informations avant de valider. Une
+				fois soumis, votre évènement sera relu par notre équipe de modération avant d'être publié.
 			</p>
 
 			{#if uploadProgress}
@@ -560,13 +596,7 @@
 					{#if loading}
 						<i class="fa-solid fa-spinner fa-spin"></i> Traitement...
 					{:else}
-						{#if plan === 'free'}
-							Publier gratuitement
-						{:else if plan === 'premium'}
-							Publier gratuitement (Premium)
-						{:else}
-							Payer et Publier
-						{/if}
+						Publier gratuitement
 						<i class="fa-solid fa-arrow-right"></i>
 					{/if}
 				</button>
@@ -577,6 +607,31 @@
 		</form>
 	</div>
 </div>
+
+{#if showSuccessModal}
+	<div class="modal-backdrop" in:fade={{ duration: 200 }}>
+		<div class="modal-card" in:fly={{ y: 20, duration: 300 }}>
+			<div class="modal-icon">
+				<i class="fa-solid fa-circle-check"></i>
+			</div>
+			<h2>Événement envoyé !</h2>
+			<p class="modal-text">
+				Merci ! {#if submittedTitle}<strong>« {submittedTitle} »</strong>{:else}Votre événement{/if} a bien été transmis à notre équipe.
+				Il sera vérifié sous 24h avant d'apparaître sur l'application Le Poilu.
+			</p>
+			<div class="modal-actions">
+				{#if isLoggedIn}
+					<a href="/compte" class="btn btn-primary">Voir mes annonces</a>
+				{:else}
+					<a href="/" class="btn btn-primary">Retour à l'accueil</a>
+				{/if}
+				<button type="button" class="btn btn-secondary" on:click={resetForm}>
+					Publier un autre événement
+				</button>
+			</div>
+		</div>
+	</div>
+{/if}
 
 <style>
 	/* .page-container {
@@ -906,4 +961,95 @@
 		font-size: 0.9rem;
 		margin-bottom: var(--spacing-md);
 	} */
+	.optional-login-banner {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1rem;
+		background: #f0fdf4;
+		border: 1px solid #bbf7d0;
+		border-radius: 14px;
+		padding: 0.9rem 1.25rem;
+		margin-bottom: 1.5rem;
+		color: #166534;
+		font-size: 0.92rem;
+		font-weight: 500;
+		flex-wrap: wrap;
+	}
+
+	.optional-login-banner i {
+		color: #10b981;
+		margin-right: 0.45rem;
+	}
+
+	.optional-login-link {
+		color: #059669;
+		font-weight: 700;
+		text-decoration: none;
+		white-space: nowrap;
+		padding: 0.4rem 0.9rem;
+		border-radius: 999px;
+		background: white;
+		border: 1px solid #a7f3d0;
+		transition: background 0.2s;
+	}
+
+	.optional-login-link:hover {
+		background: #ecfdf5;
+	}
+
+	.modal-backdrop {
+		position: fixed;
+		inset: 0;
+		background: rgba(15, 23, 42, 0.6);
+		backdrop-filter: blur(4px);
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		padding: 1.5rem;
+		z-index: 1000;
+	}
+
+	.modal-card {
+		background: white;
+		border-radius: 24px;
+		padding: 2.5rem 2rem;
+		max-width: 460px;
+		width: 100%;
+		text-align: center;
+		box-shadow: 0 25px 50px rgba(0, 0, 0, 0.2);
+	}
+
+	.modal-icon {
+		font-size: 3.5rem;
+		color: #10b981;
+		margin-bottom: 1rem;
+	}
+
+	.modal-card h2 {
+		font-family: var(--FFTitle);
+		font-size: 1.75rem;
+		font-weight: 800;
+		color: #1e293b;
+		margin: 0 0 0.75rem;
+	}
+
+	.modal-text {
+		color: #475569;
+		font-size: 0.98rem;
+		line-height: 1.6;
+		margin: 0 0 2rem;
+	}
+
+	.modal-actions {
+		display: flex;
+		flex-direction: column;
+		gap: 0.75rem;
+	}
+
+	.modal-actions .btn {
+		width: 100%;
+		justify-content: center;
+		text-decoration: none;
+	}
 </style>

@@ -1,6 +1,6 @@
 <svelte:head>
 	<title>Le Poilu — L'agenda des événements et vitrines de l'Ouest Lyonnais</title>
-	<meta name="description" content="Découvre tous les événements, concerts et festivals de ta région, ainsi que les meilleures vitrines de l'Ouest Lyonnais." />
+	<meta name="description" content="Découvrez tous les événements, concerts et festivals de votre région, ainsi que les meilleures vitrines de l'Ouest Lyonnais." />
 </svelte:head>
 
 <script>
@@ -27,7 +27,7 @@
 	<section class="agenda-block">
 		<div class="block-header">
 			<span class="block-tag">LE POILU — L'AGENDA</span>
-			<h2 class="block-title">Tout ce qui se passe <br /><span>près de chez toi</span></h2>
+			<h2 class="block-title">Tout ce qui se passe <br /><span>près de chez vous</span></h2>
 			<p class="block-desc">L'agenda communautaire numéro 1 de l'Ouest Lyonnais.</p>
 		</div>
 

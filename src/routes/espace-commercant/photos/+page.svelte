@@ -72,7 +72,7 @@
 			images = sponsor.images || [];
 		} catch (error) {
 			console.error('Error fetching sponsor:', error);
-			errorMsg = 'Impossible de charger tes données.';
+			errorMsg = 'Impossible de charger vos données.';
 		} finally {
 			loading = false;
 		}
@@ -156,7 +156,7 @@
 						}, 4000);
 					} catch (dbError) {
 						console.error('Firestore update error:', dbError);
-						errorMsg = "L'image a été envoyée mais n'a pas pu être enregistrée sur ton profil.";
+						errorMsg = "L'image a été envoyée mais n'a pas pu être enregistrée sur votre profil.";
 					} finally {
 						isUploading = false;
 						uploadProgress = 0;
@@ -172,7 +172,7 @@
 	}
 
 	async function deleteImage(imageUrl, index) {
-		if (!confirm('Es-tu sûr de vouloir supprimer cette photo ? Cette action est irréversible.'))
+		if (!confirm('Êtes-vous sûr de vouloir supprimer cette photo ? Cette action est irréversible.'))
 			return;
 
 		errorMsg = '';
@@ -246,7 +246,7 @@
 		<header class="edit-header">
 			<h1>Ma Galerie Pro</h1>
 			<p>
-				Gère les photos qui apparaissent sur ta fiche vitrine Le Carnet. 
+				Gérez les photos qui apparaissent sur votre fiche vitrine Le Carnet.
 				Les visuels de qualité attirent plus de clients !
 			</p>
 		</header>
@@ -254,7 +254,7 @@
 		{#if loading}
 			<div class="loading-state">
 				<div class="spinner"></div>
-				<p>Chargement de tes visuels...</p>
+				<p>Chargement de vos visuels...</p>
 			</div>
 		{:else if sponsor}
 			<div class="edit-form-wrapper" in:fade>
@@ -294,9 +294,9 @@
 						
 						<div class="lock-content">
 							<span class="lock-badge">EXCLUSIF PREMIUM</span>
-							<h2>Sublime ta fiche avec des photos</h2>
+							<h2>Sublimez votre fiche avec des photos</h2>
 							<p>
-								L'ajout de visuels pour mettre en valeur ton commerce est réservé aux abonnés de la
+								L'ajout de visuels pour mettre en valeur votre commerce est réservé aux abonnés de la
 								formule <strong class="highlight">Visibilité Maximale</strong>.
 							</p>
 
@@ -317,7 +317,7 @@
 					<div class="info-note-pro">
 						<div class="note-icon-pro"><InformationCircleIcon /></div>
 						<p>
-							Ajoute jusqu'à {MAX_PHOTOS} photos. La première photo est ton <strong>image de couverture</strong> 
+							Ajoutez jusqu'à {MAX_PHOTOS} photos. La première photo est votre <strong>image de couverture</strong> 
 							et apparaîtra sur les résultats de recherche.
 						</p>
 					</div>
@@ -409,14 +409,14 @@
 								<div class="tip-icon landscape"><ResizeIcon /></div>
 								<div class="tip-body">
 									<h4>Format Paysage</h4>
-									<p>Prends tes photos à l'horizontale pour un meilleur rendu.</p>
+									<p>Prenez vos photos à l'horizontale pour un meilleur rendu.</p>
 								</div>
 							</div>
 							<div class="tip-item">
 								<div class="tip-icon storefront"><EyeIcon /></div>
 								<div class="tip-body">
 									<h4>Votre devanture</h4>
-									<p>C'est ce qui aide les clients à te repérer.</p>
+									<p>C'est ce qui aide les clients à vous repérer.</p>
 								</div>
 							</div>
 							<div class="tip-item">

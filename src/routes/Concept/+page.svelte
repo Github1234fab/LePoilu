@@ -8,7 +8,7 @@
 	<title>Le Concept — Le Poilu</title>
 	<meta
 		name="description"
-		content="Découvre le concept du Poilu : agenda local, vitrines, et solutions professionnelles pour booster ta visibilité."
+		content="Découvrez le concept du Poilu : agenda local, vitrines, et solutions professionnelles pour booster votre visibilité."
 	/>
 </svelte:head>
 
@@ -19,7 +19,7 @@
 			<div class="hero-text">
 				<h1 class="hero-title">Des outils pour une vie locale utile et pratique.</h1>
 				<p class="hero-subtitle">
-					Que tu cherches la prochaine fête de village ou que tu cherches à booster ton commerce local, Le Poilu est ton compagnon de confiance.
+					Que vous cherchiez la prochaine fête de village ou que vous cherchiez à booster votre commerce local, Le Poilu est votre compagnon de confiance.
 				</p>
 			</div>
 			<div class="hero-image">
@@ -35,7 +35,7 @@
 			<div class="feature-segment tribu-segment">
 				<header class="segment-header">
 					<span class="segment-badge">ÉVÈNEMENTS</span>
-					<h2>Ne manque plus aucun événement autour de toi.</h2>
+					<h2>Ne manquez plus aucun événement autour de vous.</h2>
 					<p>L'application indispensable pour profiter de l'Ouest Lyonnais.</p>
 				</header>
 
@@ -43,19 +43,19 @@
 					<article class="feature-item">
 						<div class="icon-box"><i class="fa-solid fa-calendar-day"></i></div>
 						<h3>Agenda Temps Réel</h3>
-						<p>Retrouve tous les événements classés par date et par proximité.</p>
+						<p>Retrouvez tous les événements classés par date et par proximité.</p>
 					</article>
 
 					<article class="feature-item">
 						<div class="icon-box"><i class="fa-solid fa-filter"></i></div>
 						<h3>Filtres Intelligents</h3>
-						<p>Cherche par catégorie (Concert, Sport, Marché) ou par public (En famille, Gratuit).</p>
+						<p>Cherchez par catégorie (Concert, Sport, Marché) ou par public (En famille, Gratuit).</p>
 					</article>
 
 					<article class="feature-item">
 						<div class="icon-box"><i class="fa-solid fa-map-location-dot"></i></div>
 						<h3>Itinéraires Directs</h3>
-						<p>D'un clic, lance ton GPS vers le lieu de l'événement, tu peux aussi accéder à la billeterie et le lien de ton annonceur si son annonce est boostée.</p>
+						<p>D'un clic, lancez votre GPS vers le lieu de l'événement ; vous pouvez aussi accéder à la billetterie et au lien de l'annonceur.</p>
 					</article>
 
 					<!-- <article class="feature-item">
@@ -72,27 +72,27 @@
 			<div class="feature-segment pro-segment">
 				<header class="segment-header">
 					<span class="segment-badge pro">LES VITRINES</span>
-					<h2>Donne de l'élan à ton activité.</h2>
-					<p>Annonces ciblées ou vitrine permanente : le choix t'appartient.</p>
+					<h2>Donnez de l'élan à votre activité.</h2>
+					<p>Annonces ciblées ou vitrine permanente : le choix vous appartient.</p>
 				</header>
 
 				<div class="features-grid">
 					<article class="feature-item">
 						<div class="icon-box pro"><i class="fa-solid fa-store"></i></div>
-						<h3>Ta Vitrine Digitale</h3>
-						<p>Crée ta vitrine pour que le Poilu t'indexe dans ses vitrines.</p>
+						<h3>Votre Vitrine Digitale</h3>
+						<p>Créez votre vitrine pour que le Poilu vous indexe dans ses vitrines.</p>
 					</article>
 
 					<article class="feature-item">
 						<div class="icon-box pro"><i class="fa-solid fa-bullhorn"></i></div>
-						<h3>Publie ton offre</h3>
-						<p>La tribu du Poilu bénéficiera de ton offre en te présentant l'appli.</p>
+						<h3>Publiez votre offre</h3>
+						<p>La tribu du Poilu bénéficiera de votre offre en vous présentant l'appli.</p>
 					</article>
 
 					<article class="feature-item">
 						<div class="icon-box pro"><i class="fa-solid fa-chart-line"></i></div>
 						<h3>Statistiques d'Audience</h3>
-						<p>Suis le nombre de vues et de clics sur ta vitrine.</p>
+						<p>Suivez le nombre de vues et de clics sur votre vitrine.</p>
 					</article>
 <!-- 
 					<article class="feature-item">
@@ -114,7 +114,7 @@
 		<div class="display-container">
 			<div class="display-text">
 				<h2>L'expérience mobile à 100%</h2>
-				<p>Rapide, fluide et sans publicité parasite. Le Poilu a été conçu pour l'efficacité au creux de ta main.</p>
+				<p>Rapide, fluide et sans publicité parasite. Le Poilu a été conçu pour l'efficacité au creux de votre main.</p>
 				<div class="store-links">
 					<a href="/Telecharger" class="btn-store">Télécharger l'App</a>
 				</div>

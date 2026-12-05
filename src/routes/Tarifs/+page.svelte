@@ -1,84 +1,38 @@
 <script>
 	import PoiluJumelles from '../../lib/assets/Poilu-jumelles.png';
-	import { auth } from '$lib/firebase';
-	import { goto } from '$app/navigation';
 	import { fade } from 'svelte/transition';
 
-	const pricing = [
+	const includedFeatures = [
 		{
-			name: 'Gratuit (Standard)',
-			price: '0€',
-			details: ['1 annonce', 'Modération standard (< 24h)', 'Visible 30 jours', 'Logo du Poilu'],
-			icon: 'fa-solid  fa-hand-holding-dollar',
-			recommended: false,
-			link: '#',
-			disabled: true
+			icon: 'fa-solid fa-image',
+			title: 'Photo & visuel',
+			desc: 'Ajoutez votre affiche ou une photo pour attirer l’œil.'
 		},
 		{
-			name: "À l'unité (Premium)",
-			price: '0€',
-			oldPrice: '2,99 €',
-			isFreePromo: true,
-			details: [
-				'1 annonce',
-				'Modération standard (< 24h)',
-				'Photo, visuel',
-				"Liens vers l'annonceur",
-				'Lien vers la billeterie'
-			],
+			icon: 'fa-solid fa-link',
+			title: 'Site & réseaux',
+			desc: 'Renvoyez directement vers votre site web ou vos pages sociales.'
+		},
+		{
 			icon: 'fa-solid fa-ticket',
-			recommended: true, // Mark Premium as recommended now that standard is disabled
-			link: '/publier?plan=premium',
-			disabled: false
+			title: 'Lien billetterie',
+			desc: 'Facilitez les réservations en un clic depuis l’application.'
 		},
 		{
-			name: 'Pack 10 (Premium)',
-			price: '19,99 €',
-			details: [
-				'10 annonces Premium',
-				'Sans limite de temps',
-				'Modération prioritaire',
-				'Économisez 50%'
-			],
-			icon: 'fa-solid fa-layer-group',
-			recommended: false,
-			link: '#',
-			disabled: true
-		},
-		{
-			name: 'Pro (mensuel)',
-			price: '29,99 €',
-			details: [
-				'Annonces Premium illimitées',
-				'Publication en masse via fichier',
-				'Modération prioritaire',
-				'Badge organisateur vérifié',
-				'Support prioritaire'
-			],
-			icon: 'fa-solid fa-crown',
-			recommended: false,
-			link: '#',
-			disabled: true
+			icon: 'fa-solid fa-bolt',
+			title: 'Modération < 24h',
+			desc: 'Validation rapide par notre équipe avant mise en ligne.'
 		}
 	];
 
-	async function handlePlanSelection(e, link) {
-		e.preventDefault();
-		const user = auth.currentUser;
-		if (user) {
-			goto(link);
-		} else {
-			const encodedLink = encodeURIComponent(link);
-			goto(`/compte?redirect=${encodedLink}`);
-		}
-	}
+	const publishLink = '/publier?plan=premium';
 </script>
 
 <svelte:head>
 	<title>Publication d'évènement — Le Poilu</title>
 	<meta
 		name="description"
-		content="Fais rayonner tes événements sur l'application Le Poilu. Touche une audience locale qualifiée en quelques minutes."
+		content="Faites rayonner vos événements gratuitement sur l'application Le Poilu. Touchez une audience locale qualifiée en quelques minutes."
 	/>
 </svelte:head>
 
@@ -88,15 +42,14 @@
 		<div class="hero-overlay"></div>
 		<div class="hero-content">
 			<div class="hero-text" in:fade>
-				<span class="eyebrow">ORGANISE, PUBLIE, RAYONNE</span>
-				<h1>Propulse ton événement au cœur de la vie locale.</h1>
+				<span class="eyebrow">ORGANISEZ, PUBLIEZ, RAYONNEZ</span>
+				<h1>Propulsez votre événement au cœur de la vie locale.</h1>
 				<p>
-					Le Poilu regroupe des milliers d'utilisateurs passionnés par l'Ouest Lyonnais. 
-					Publie ton évènement ici et apparais instantanément sur leur application mobile préférée, Le Poilu.
+					Le Poilu regroupe des milliers d'utilisateurs passionnés par l'Ouest Lyonnais.
+					Publiez votre événement gratuitement ici et apparaissez instantanément sur leur application mobile préférée, Le Poilu.
 				</p>
 				<div class="hero-actions">
-					<a href="#plans" class="btn-primary">Voir les formules</a>
-					<a href="#how" class="btn-secondary">Comment ça marche ?</a>
+					<a href={publishLink} class="btn-primary">Publier</a>
 				</div>
 			</div>
 			<div class="hero-visual">
@@ -109,23 +62,23 @@
 	<section id="how" class="strategy-section">
 		<div class="strategy-container">
 			<header class="section-header">
-				<h2>Le pont entre toi et ton audience</h2>
-				<p>Publier un évènement n'a jamais été aussi simple</p>
+				<h2>Le pont entre vous et votre audience</h2>
+				<p>Publier un événement gratuitement n'a jamais été aussi simple</p>
 			</header>
 
 			<div class="strategy-grid">
 				<div class="strategy-item">
 					<div class="step-num">1</div>
-					<h3>Choisis ta formule</h3>
-					<p>Remplis les détails de ton événement confortablement depuis ton ordinateur ou ton mobile.</p>
+					<h3>Créez votre annonce</h3>
+					<p>Remplissez les détails de votre événement confortablement depuis votre ordinateur ou votre mobile.</p>
 				</div>
 				<div class="strategy-connector">
 					<i class="fa-solid fa-arrow-right"></i>
 				</div>
 				<div class="strategy-item">
 					<div class="step-num">2</div>
-					<h3>Paiement Sécurisé</h3>
-					<p>Pour les publications d'évènements payantes, le paiement s'effectue via Stripe, une plateforme 100% sécurisée.</p>
+					<h3>Publication 100% gratuite</h3>
+					<p>Publiez sans frais avec photo, lien vers votre site et lien vers votre billetterie inclus.</p>
 				</div>
 				<div class="strategy-connector">
 					<i class="fa-solid fa-arrow-right"></i>
@@ -133,88 +86,36 @@
 				<div class="strategy-item">
 					<div class="step-num">3</div>
 					<h3>Visibilité sur l'App</h3>
-					<p>Une fois validée, ton annonce est visible par tous les utilisateurs de l'application Le Poilu.</p>
+					<p>Une fois validée, votre annonce est visible par tous les utilisateurs de l'application Le Poilu.</p>
 				</div>
 			</div>
 		</div>
 	</section>
 
-	<!-- PRICING SECTION -->
-	<section id="plans" class="pricing-section">
+	<!-- INCLUDED FEATURES SECTION -->
+	<section id="publier" class="included-section">
 		<div class="section-header">
-			<div class="promo-banner" style="background: linear-gradient(135deg, #FF9500 0%, #E67E00 100%); color: white; padding: 0.8rem 1.8rem; border-radius: 50px; display: inline-block; margin-bottom: 2rem; font-weight: 800; box-shadow: 0 10px 20px rgba(230, 126, 0, 0.2); letter-spacing: 0.5px;">
-				🎉 OFFRE DE LANCEMENT : TOUS LES PLANS SONT 100% GRATUITS !
-			</div>
-			<h2 class="title-vibrant">Choisis ta formule de visibilité</h2>
-			<p>Profitez de notre offre de lancement pour diffuser vos annonces premium gratuitement.</p>
+			<h2 class="title-vibrant">Tout est inclus, gratuitement</h2>
+			<p>Associations, mairies, clubs, médiathèques, cinémas, salles de spectacle, commerçants, particuliers, etc. : diffusez vos événements sans frais dans tout l'Ouest Lyonnais.</p>
 		</div>
 
-		<div class="pricing-grid">
-			{#each pricing as tier}
-				<article class="pricing-card" class:recommended={tier.recommended} class:disabled={tier.disabled}>
-					{#if tier.recommended && !tier.disabled}
-						<div class="badge-recommended">Le plus efficace</div>
-					{/if}
-					
-					<div class="card-header">
-						<div class="pricing-icon">
-							<i class={tier.icon}></i>
-						</div>
-						<h3 class="pricing-name">{tier.name}</h3>
+		<div class="included-grid">
+			{#each includedFeatures as item}
+				<div class="included-item">
+					<div class="included-icon">
+						<i class={item.icon}></i>
 					</div>
-
-					{#if tier.isFreePromo}
-						<div class="price-box" style="display: flex; flex-direction: column; align-items: center; justify-content: center; margin-bottom: 2rem;">
-							<span class="promo-gratuit" style="font-size: 2.8rem; font-weight: 900; color: #10b981; text-transform: uppercase; letter-spacing: -1px; line-height: 1;">Gratuit</span>
-							{#if tier.oldPrice}
-								<span class="old-price" style="text-decoration: line-through; opacity: 0.6; font-size: 1.2rem; color: #ef4444; font-weight: 600; margin-top: 0.25rem;">au lieu de {tier.oldPrice}</span>
-							{/if}
-						</div>
-					{:else}
-						<div class="price-box" style="display: flex; align-items: baseline; justify-content: center; gap: 0.5rem;">
-							{#if tier.oldPrice}
-								<span class="old-price" style="text-decoration: line-through; opacity: 0.5; font-size: 1.3rem; color: #ef4444; font-weight: 600;">{tier.oldPrice}</span>
-							{/if}
-							<span class="currency">€</span>
-							<span class="amount">{tier.price.replace(' €', '').replace('€', '')}</span>
-							{#if tier.name.includes('mensuel')}
-								<span class="period">/mois</span>
-							{/if}
-						</div>
-					{/if}
-
-					<ul class="pricing-details">
-						{#each tier.details as detail}
-							<li>
-								<i class="fa-solid fa-check"></i>
-								<span>{detail}</span>
-							</li>
-						{/each}
-					</ul>
-
-					<a
-						class="btn-pricing"
-						href={tier.link}
-						on:click={(e) => {
-							if (tier.disabled) {
-								e.preventDefault();
-								return;
-							}
-							handlePlanSelection(e, tier.link);
-						}}
-					>
-						{#if tier.disabled}
-							Bientôt disponible
-						{:else}
-							Choisir cette offre
-						{/if}
-					</a>
-				</article>
+					<h3>{item.title}</h3>
+					<p>{item.desc}</p>
+				</div>
 			{/each}
 		</div>
 
-		<div class="pricing-footer">
-			<p><i class="fa-solid fa-shield-halved"></i> Paiement 100% sécurisé via Stripe</p>
+		<div class="included-cta">
+			<a class="btn-primary" href={publishLink}>
+				Publier un événement
+			</a>
+			<p class="included-note"><i class="fa-solid fa-circle-check"></i> 100% gratuit et sans engagement</p>
 		</div>
 	</section>
 </main>
@@ -401,10 +302,10 @@
 		font-size: 1.5rem;
 	}
 
-	/* PRICING SECTION */
-	.pricing-section {
+	/* INCLUDED FEATURES SECTION */
+	.included-section {
 		padding: 4rem 1.5rem;
-		max-width: 1200px;
+		max-width: 1100px;
 		margin: 0 auto;
 	}
 
@@ -418,144 +319,67 @@
 		-webkit-text-fill-color: transparent;
 	}
 
-	.pricing-grid {
+	.included-grid {
 		display: grid;
-		grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-		gap: 2rem;
-		margin-bottom: 4rem;
+		grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+		gap: 1.5rem;
+		margin-bottom: 3rem;
 	}
 
-	.pricing-card {
+	.included-item {
 		background: white;
-		border-radius: 24px;
-		padding: 2.5rem;
-		display: flex;
-		flex-direction: column;
+		border-radius: 20px;
+		padding: 2rem 1.5rem;
+		text-align: center;
 		border: 1px solid #e2e8f0;
-		transition: all 0.3s;
-		position: relative;
+		box-shadow: 0 10px 25px rgba(0, 0, 0, 0.03);
 	}
 
-	.pricing-card.recommended {
-		border: 2px solid #10b981;
-		transform: scale(1.05);
-		box-shadow: 0 20px 40px rgba(16, 185, 129, 0.1);
-	}
-
-	.badge-recommended {
-		position: absolute;
-		top: -15px;
-		left: 50%;
-		transform: translateX(-50%);
-		background: #10b981;
-		color: white;
-		padding: 0.4rem 1.2rem;
-		border-radius: 50px;
-		font-weight: 800;
-		font-size: 0.75rem;
-		text-transform: uppercase;
-	}
-
-	.card-header {
-		display: flex;
-		align-items: center;
-		gap: 1rem;
-		margin-bottom: 1.5rem;
-	}
-
-	.pricing-icon {
-		width: 50px;
-		height: 50px;
+	.included-icon {
+		width: 52px;
+		height: 52px;
 		background: #f0fdf4;
 		color: #10b981;
-		border-radius: 12px;
+		border-radius: 14px;
 		display: flex;
 		align-items: center;
 		justify-content: center;
-		font-size: 1.25rem;
+		font-size: 1.3rem;
+		margin: 0 auto 1.25rem;
 	}
 
-	.pricing-name {
-		font-size: 1.2rem;
+	.included-item h3 {
+		font-size: 1.1rem;
 		font-weight: 800;
 		color: #1e293b;
+		margin-bottom: 0.5rem;
 	}
 
-	.price-box {
-		margin-bottom: 2rem;
+	.included-item p {
+		color: #64748b;
+		font-size: 0.92rem;
+		line-height: 1.5;
+		margin: 0;
+	}
+
+	.included-cta {
 		display: flex;
-		align-items: baseline;
+		flex-direction: column;
+		align-items: center;
+		gap: 1.25rem;
 	}
 
-	.currency { font-size: 1.5rem; font-weight: 600; color: #64748b; margin-right: 2px; }
-	.amount { font-size: 3rem; font-weight: 900; color: #1e293b; letter-spacing: -2px; }
-	.period { color: #64748b; font-weight: 600; font-size: 1rem; margin-left: 4px; }
-
-	.pricing-details {
-		list-style: none;
-		padding: 0;
-		margin: 0 0 2.5rem;
-		flex-grow: 1;
-	}
-
-	.pricing-details li {
-		display: flex;
-		gap: 0.75rem;
-		margin-bottom: 1rem;
-		color: #475569;
-		font-size: 0.95rem;
-	}
-
-	.pricing-details li i {
-		color: #10b981;
-		padding-top: 4px;
-	}
-
-	.btn-pricing {
-		background: #1e293b;
-		color: white;
-		text-align: center;
-		padding: 1rem;
-		border-radius: 12px;
-		text-decoration: none;
-		font-weight: 700;
-		transition: background 0.2s;
-	}
-
-	.recommended .btn-pricing {
-		background: #10b981;
-	}
-
-	.btn-pricing:hover {
-		background: #0f172a;
-	}
-
-	.recommended .btn-pricing:hover {
-		background: #059669;
-	}
-
-	.pricing-card.disabled {
-		opacity: 0.6;
-		pointer-events: none;
-		border: 1px dashed #cbd5e1;
-		box-shadow: none;
-		background: #f1f5f9;
-	}
-
-	.pricing-card.disabled .btn-pricing {
-		background: #94a3b8 !important;
-		color: #ffffff !important;
-		cursor: not-allowed;
-	}
-
-	.pricing-footer {
-		text-align: center;
+	.included-note {
 		color: #64748b;
 		font-weight: 600;
 		font-size: 0.9rem;
+		margin: 0;
 	}
 
-	.pricing-footer i { color: #10b981; margin-right: 0.5rem; }
+	.included-note i {
+		color: #10b981;
+		margin-right: 0.5rem;
+	}
 
 	/* MOBILE ADAPTATION */
 	@media (max-width: 900px) {

@@ -12,37 +12,37 @@
 		{
 			icon: 'fa-solid fa-calendar-days',
 			title: 'Calendrier intelligent',
-			description: `Visualise tous les événements en scrollant. C'est intuitif et tu peux filtrer par catégorie.`,
+			description: `Visualisez tous les événements en scrollant. C'est intuitif et vous pouvez filtrer par catégorie.`,
 			img: Events
 		},
 		{
 			icon: 'fa-solid fa-sliders',
 			title: 'Filtres avancés',
-			description: 'Filtre par ville, date, période..',
+			description: 'Filtrez par ville, date, période..',
 			img: Filters
 		},
 		{
 			icon: 'fa-solid fa-walkie-talkie',
 			title: `Création d'events`,
-			description: `Crée tes événements depuis l'application, en un clin d'œil. Envoie, c'est en ligne !`,
+			description: `Créez vos événements depuis l'application, en un clin d'œil. Envoyez, c'est en ligne !`,
 			img: Creation
 		},
 		{
 			icon: 'fa-solid fa-heart',
 			title: 'Favoris et partage',
-			description: 'Sauvegarde tes événements préférés et partage-les avec tes amis.',
+			description: 'Sauvegardez vos événements préférés et partagez-les avec vos amis.',
 			img: Favoris
 		},
 		{
 			icon: 'fa-solid fa-credit-card',
 			title: 'Widgets',
-			description: 'Accède en un clic à tous les widgets, hyper-pratique !',
+			description: 'Accédez en un clic à tous les widgets, hyper-pratique !',
 			img: Paiements
 		},
 		{
 			icon: 'fa-solid fa-ticket',
 			title: 'Billetterie intégrée',
-			description: "Réserve tes places directement depuis l'application.",
+			description: "Réservez vos places directement depuis l'application.",
 			img: Details
 		}
 	];
@@ -51,7 +51,7 @@
 <section class="features">
 	
 		<div class="features-header">
-			<h2 class="section-title">Tous les évènements de l'Ouest Lyonnais dans ta poche</h2>
+			<h2 class="section-title">Tous les évènements de l'Ouest Lyonnais dans votre poche</h2>
 			<p class="section-subtitle">
 				Une application complète avec tous les outils pour ne plus jamais manquer un événement
 				local !

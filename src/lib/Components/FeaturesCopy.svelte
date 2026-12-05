@@ -11,39 +11,39 @@
 	const features = [
 		{
 			icon: 'fa-solid fa-hand-pointer',
-			title: 'Tu scrolles',
-			description: `Visualise tous les événements en une seul fois, en Scrollant. C'est intuitif.<br><br>Les évènements sont classés par ordre chronologique, des plus proches dans le temps en haut, aux plus éloignés dans le temps, en bas.`,
+			title: 'Vous scrollez',
+			description: `Visualisez tous les événements en une seule fois, en scrollant. C'est intuitif.<br><br>Les évènements sont classés par ordre chronologique, des plus proches dans le temps en haut, aux plus éloignés dans le temps, en bas.`,
 			img: Events,
 			alt: ''
 		},
 		{
 			icon: 'fa-solid fa-sliders',
-			title: 'Tu Filtres',
-			description: 'Pour affiner ta recherche, tu peux filtrer les évènements par ville, par date et par catégorie.<br><br>Tu veux trouver quelque chose à faire près de chez toi, tu filtres avec les noms de ville.<br><br>Tu veux sortir ce week-end, tu filtres avec "ce week-end".<br><br>Tu veux trouver une fête, tu filtres avec "fête", dans le menu déroulant - Catégorie.',
+			title: 'Vous filtrez',
+			description: 'Pour affiner votre recherche, vous pouvez filtrer les évènements par ville, par date et par catégorie.<br><br>Vous voulez trouver quelque chose à faire près de chez vous, filtrez avec les noms de ville.<br><br>Vous voulez sortir ce week-end, filtrez avec "ce week-end".<br><br>Vous voulez trouver une fête, filtrez avec "fête", dans le menu déroulant - Catégorie.',
 			img: Filters
 		},
 		{
 			icon: 'fa-solid fa-bullhorn',
-			title: `Tu crées`,
-			description: `Créer tes évènements depuis l'application, en un clin d'oeil.<br><br>Tu renseignes le titre, la date, les horaires, le lieu, la catégorie et une description. Les images et les liens vers la billeterie et vers ton site sont en supplement, mais tu peux très bien t'en passer.<br><br>Ensuite, tu publies ! Ton évènement va passer par l'administration qui s'assure que tout est bien conforme et ton annonce est immédiatement visible par tous les utilisateurs de l'application.`,
+			title: `Vous créez`,
+			description: `Créez vos évènements depuis l'application, en un clin d'œil.<br><br>Vous renseignez le titre, la date, les horaires, le lieu, la catégorie et une description. Les images et les liens vers la billetterie et vers votre site sont inclus.<br><br>Ensuite, vous publiez ! Votre évènement va passer par l'administration qui s'assure que tout est bien conforme et votre annonce est immédiatement visible par tous les utilisateurs de l'application.`,
 			img: Creation
 		},
 		{
 			icon: 'fa-solid fa-heart',
-			title: 'Tu likes et tu partages',
-			description: 'Chaque annonce qui retient ton attention, tu la likes, en cliquant sur le petit coeur. Tu retrouves aussitôt toutes tes annonces likées dans ta section "Favoris".<br><br>Tu peux les partager avec tes amis, sur les réseaux, par mail, par sms, etc.<br><br>Quand une annonce ne retient plus ton attention, tu clique sur le coeur et elle disapraît aussitôt de tes favoris.' ,
+			title: 'Vous likez et vous partagez',
+			description: 'Chaque annonce qui retient votre attention, vous la likez, en cliquant sur le petit cœur. Vous retrouvez aussitôt toutes vos annonces likées dans votre section "Favoris".<br><br>Vous pouvez les partager avec vos amis, sur les réseaux, par mail, par sms, etc.<br><br>Quand une annonce ne retient plus votre attention, vous cliquez sur le cœur et elle disparaît aussitôt de vos favoris.',
 			img: Favoris
 		},
 		{
 			icon: 'fa-solid fa-list-check',
-			title: 'Tu consultes',
-			description: 'Tu peux consulter à tout moment tes favoris, ton espace "mes annonces", dans lequel tu retrouveras toutes les annonces que tu as créer avec son statut.<br><br>Par exemple "en attente de valdiation", ou "payée" ou "gratuite".<br><br>Si ton évènement est payant, tu peux effectuer le paiement directement depuis l\'application, en toute sécurité.',
+			title: 'Vous consultez',
+			description: 'Vous pouvez consulter à tout moment vos favoris, votre espace "mes annonces", dans lequel vous retrouverez toutes les annonces que vous avez créées avec leur statut.<br><br>Par exemple "en attente de validation" ou "publiée".',
 			img: Paiements
 		},
 		{
 			icon: 'fa-solid fa-ticket',
-			title: 'Tu réserves',
-			description: "Tu verras des annonces avec un bouton 'Réserver'. En cliquant dessus, tu seras redirigé vers la billetterie en ligne de l'évènement, où tu pourras choisir tes places et finaliser ta réservation en toute simplicité.<br><br>Fini les files d'attente, tout se passe directement depuis l'application !",
+			title: 'Vous réservez',
+			description: "Vous verrez des annonces avec un bouton 'Réserver'. En cliquant dessus, vous serez redirigé vers la billetterie en ligne de l'évènement, où vous pourrez choisir vos places et finaliser votre réservation en toute simplicité.<br><br>Fini les files d'attente, tout se passe directement depuis l'application !",
 			img: Details
 		}
 	];
@@ -51,9 +51,9 @@
 
 <section class="features">
 	<div class="features-header">
-		<h2 class="section-title">Tu cherches un truc à faire sur le Poilu ?</h2>
+		<h2 class="section-title">Vous cherchez quelque chose à faire sur le Poilu ?</h2>
 		<p class="section-subtitle">
-			Une appli tout-en-un pour vivre tous les événements de ta région.
+			Une appli tout-en-un pour vivre tous les événements de votre région.
 		</p>
 		<img class="poilu-face" src={PoiluFace} alt="Personnage le poilu de face" />
 	</div>

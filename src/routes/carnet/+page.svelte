@@ -136,7 +136,7 @@
 		<div class="cta-content">
 			<div class="cta-text-side">
 				<p>
-					Tu es un commerce local ? <span class="highlight-vibrant">Crée ta vitrine</span> sur Le Poilu.
+					Vous êtes un commerce local ? <span class="highlight-vibrant">Créez votre vitrine</span> sur Le Poilu.
 				</p>
 			</div>
 			<a href="/carnet/rejoindre" class="cta-button-vibrant">

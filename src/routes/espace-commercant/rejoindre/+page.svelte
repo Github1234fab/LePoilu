@@ -364,7 +364,7 @@
 </script>
 
 <svelte:head>
-	<title>{selectedPlan ? 'Finalise ton inscription' : 'Rejoins Le Carnet'} - Le Poilu</title>
+	<title>{selectedPlan ? 'Finalisez votre inscription' : 'Rejoignez Le Carnet'} - Le Poilu</title>
 </svelte:head>
 
 <div class="page-container">
@@ -380,16 +380,16 @@
 
 				<!-- Header -->
 				<div class="banner-header">
-					<h1>Crée ta vitrine sur Le Poilu</h1>
+					<h1>Créez votre vitrine sur Le Poilu</h1>
 					<p>
 						Gagne en visibilité auprès de milliers d'utilisateurs locaux de l'ouest Lyonnais et
-						propulse ton commerce.
+						propulse votre commerce.
 					</p>
 				</div>
 
 				<!-- Benefits -->
 				<div class="section-container">
-					<h2 class="section-title">Pourquoi créer ta vitrine sur Le Poilu?</h2>
+					<h2 class="section-title">Pourquoi créer votre vitrine sur Le Poilu ?</h2>
 
 					<div class="benefits-grid">
 						<div class="benefit-card">
@@ -399,7 +399,7 @@
 							<div class="benefit-content">
 								<h3>Visibilité locale ciblée</h3>
 								<p>
-									Touchez directement les habitants de la région qui cherchent activement tes
+									Touchez directement les habitants de la région qui cherchent activement vos
 									services.
 								</p>
 							</div>
@@ -424,7 +424,7 @@
 							<div class="benefit-content">
 								<h3>Statistiques en direct</h3>
 								<p>
-									Suis tes vues de profil, les clics et l'engagement global des utilisateurs.
+									Suivez vos vues de profil, les clics et l'engagement global des utilisateurs.
 								</p>
 							</div>
 						</div>
@@ -436,7 +436,7 @@
 							<div class="benefit-content">
 								<h3>Kit vitrine inclus</h3>
 								<p>
-									Reçois un autocollant et une belle affiche Le Poilu pour ton établissement
+									Recevez un autocollant et une belle affiche Le Poilu pour votre établissement
 									physique.
 								</p>
 							</div>
@@ -519,8 +519,8 @@
 
 				<!-- Contact -->
 				<div class="contact-footer">
-					<h3>Une question avant de te lancer ?</h3>
-					<p>Notre équipe est là pour t'accompagner dans la numérisation de ton commerce.</p>
+					<h3>Une question avant de vous lancer ?</h3>
+					<p>Notre équipe est là pour vous accompagner dans la numérisation de votre commerce.</p>
 					<a href="/Contact" class="contact-button">
 						<MailIcon class="h-5 w-5" />
 						Nous contacter
@@ -641,12 +641,12 @@
 										<h3 class="section-subtitle-form">Options Premium</h3>
 										
 										<div class="form-group">
-											<label for="description">Présentation de ton établissement</label>
-											<textarea id="description" bind:value={description} rows="3" placeholder="Décris ta boutique, tes spécialités..."></textarea>
+											<label for="description">Présentation de votre établissement</label>
+											<textarea id="description" bind:value={description} rows="3" placeholder="Décrivez votre boutique, vos spécialités..."></textarea>
 										</div>
 
 										<div class="form-group">
-											<label for="promo">Ton offre promotionnelle (Exclusive Le Poilu)</label>
+											<label for="promo">Votre offre promotionnelle (Exclusive Le Poilu)</label>
 											<textarea id="promo" bind:value={promoOffer} rows="2" placeholder="Ex: -10% sur toute la boutique..."></textarea>
 										</div>
 
@@ -667,7 +667,7 @@
 										</div>
 
 										<div class="form-group">
-											<label for="photos">Photos de ta vitrine (Max 7)</label>
+											<label for="photos">Photos de votre vitrine (Max 7)</label>
 											<div class="photo-upload-box">
 												<input type="file" id="photos" multiple accept="image/*" on:change={handlePhotos} />
 												<div class="upload-placeholder">
@@ -720,11 +720,11 @@
 							<div class="trust-badges">
 								<div class="trust-badge">
 									<GlobeOutlineIcon class="trust-icon" />
-									<p>Tu seras redirigé vers Stripe pour un paiement sécurisé 3D Secure.</p>
+									<p>Vous serez redirigé vers Stripe pour un paiement sécurisé 3D Secure.</p>
 								</div>
 								<div class="trust-badge">
 									<ShieldCheckmarkIcon class="trust-icon" />
-									<p>Ta fiche sera modérée et publiée sous 24-48h.</p>
+									<p>Votre fiche sera modérée et publiée sous 24-48h.</p>
 								</div>
 							</div>
 
@@ -738,7 +738,7 @@
 								{/if}
 							</button>
 							<p class="terms-text">
-								En cliquant sur "Payer", tu acceptes nos CGV et notre politique de confidentialité.
+								En cliquant sur "Payer", vous acceptez nos CGV et notre politique de confidentialité.
 							</p>
 						</div>
 					</aside>

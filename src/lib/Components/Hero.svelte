@@ -15,7 +15,7 @@
 		<h1 class="hero-title">Le Poilu <br /><span>L'agenda de l'Ouest Lyonnais</span></h1>
 
 		<p class="hero-description">
-			Retrouve facilement tous les évènements de l'Ouest Lyonnais, <br />ainsi que toutes les vitrines de tes commerçants.
+			Retrouvez facilement tous les évènements de l'Ouest Lyonnais, <br />ainsi que toutes les vitrines de vos commerçants.
 		</p>
 
 		<div class="organizer-chips">
@@ -35,7 +35,7 @@
 
 		<div class="hero-cta">
 			<img class="lePoilu" src={Poilu} alt="Le personnage Le Poilu" />
-			<p>Ne rate plus jamais un événement avec le Poilu.</p>
+			<p>Ne ratez plus jamais un événement avec le Poilu.</p>
 			<div class="container_app-link">
 				<a
 					href="https://apps.apple.com/fr/app/le-poilu-officiel/id6759300549"

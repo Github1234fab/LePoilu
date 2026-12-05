@@ -24,7 +24,7 @@
 		<div class="hero-content">
 			<h1 class="hero-title">Télécharger l'application</h1>
 			<p class="hero-subtitle">
-				Découvre tous les événements locaux de l'Ouest Lyonnais directement depuis ton smartphone
+				Découvrez tous les événements locaux de l'Ouest Lyonnais directement depuis votre smartphone
 			</p>
 
 			<div class="download-section">
@@ -51,7 +51,7 @@
 		<div class="features-header">
 			<h2 class="section-title">Pourquoi télécharger l'app ?</h2>
 			<p class="section-description">
-				Profite d'une expérience optimisée pour découvrir les événements près de chez toi
+				Profitez d'une expérience optimisée pour découvrir les événements près de chez vous
 			</p>
 		</div>
 
@@ -62,7 +62,7 @@
 				</div>
 				<h3 class="feature-title">Accès rapide</h3>
 				<p class="feature-description">
-					Consulte instantanément les événements sans ouvrir ton navigateur
+					Consultez instantanément les événements sans ouvrir votre navigateur
 				</p>
 			</div>
 
@@ -72,7 +72,7 @@
 				</div>
 				<h3 class="feature-title">Notifications</h3>
 				<p class="feature-description">
-					Reçois des alertes pour les nouveaux événements qui t'intéressent
+					Recevez des alertes pour les nouveaux événements qui vous intéressent
 				</p>
 			</div>
 
@@ -82,7 +82,7 @@
 				</div>
 				<h3 class="feature-title">Géolocalisation</h3>
 				<p class="feature-description">
-					Trouve automatiquement les événements les plus proches de toi
+					Trouvez automatiquement les événements les plus proches de vous
 				</p>
 			</div>
 
@@ -92,7 +92,7 @@
 				</div>
 				<h3 class="feature-title">Favoris</h3>
 				<p class="feature-description">
-					Enregistre tes événements préférés et ne rate plus rien
+					Enregistrez vos événements préférés et ne ratez plus rien
 				</p>
 			</div>
 		</div>

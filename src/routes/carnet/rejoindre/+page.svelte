@@ -44,8 +44,8 @@
 			</h1>
 			<p class="hero-subtitle" in:fade={{ delay: 200 }}>
 				Le principe est simple: 
-				Tu crées ta vitrine. tu deviens visible instantanément auprès de la tribu du Poilu.
-				Et si tu choisis de proposer une offre, la tribu du poilu en profite. 
+				Vous créez votre vitrine. Vous devenez visible instantanément auprès de la tribu du Poilu.
+				Et si vous choisissez de proposer une offre, la tribu du Poilu en profite.
 			</p>
 		</div>
 
@@ -70,7 +70,7 @@
 					</div>
 					<div class="comparison-info">
 						<a href="/carnet/rejoindre/inscription?plan=basic" class="btn-choice secondary">
-							Crées ta vitrine sans offre <i class="fa-solid fa-arrow-right"></i>
+							Créez votre vitrine sans offre <i class="fa-solid fa-arrow-right"></i>
 						</a>
 					</div>
 				</div>
@@ -102,7 +102,7 @@
 					</div>
 					<div class="comparison-info">
 						<a href="/carnet/rejoindre/inscription?plan=premium" class="btn-choice primary pulse-button">
-							Crées ta vitrine avec offre <i class="fa-solid fa-star"></i>
+							Créez votre vitrine avec offre <i class="fa-solid fa-star"></i>
 						</a>
 					</div>
 				</div>
@@ -112,9 +112,9 @@
 	
 	<!-- QUICK ACTION SECTION (REMOVED FINAL CTA DOWN, MOVED UP) -->
 	<section class="final-cta">
-		<h2>Prêt à booster ton activité ?</h2>
+		<h2>Prêt à booster votre activité ?</h2>
 		<a href="/espace-commercant/rejoindre" class="cta-button">
-			Crées ta vitrine <i class="fa-solid fa-star"></i>
+			Créez votre vitrine <i class="fa-solid fa-star"></i>
 		</a>
 		<p class="sub-cta">Sans engagement. Annulable à tout moment.</p>
 	</section>
@@ -125,20 +125,20 @@
 		<div class="steps-grid">
 			<div class="step-card">
 				<div class="step-number">1</div>
-				<h3>Tu crées ta vitrine</h3>
-				<p>Renseigne tes infos, télécharge tes photos et choisis l'option qui te convient.</p>
+				<h3>Vous créez votre vitrine</h3>
+				<p>Renseignez vos infos, téléchargez vos photos et choisissez l'option qui vous convient.</p>
 			</div>
 			<div class="step-line"></div>
 			<div class="step-card">
 				<div class="step-number">2</div>
-				<h3>Tu crées ton offre</h3>
+				<h3>Vous créez votre offre</h3>
 				<p>Ex: "30% sur les achats avant 11h", "-20% le mardi", "Dessert offert"...</p>
 			</div>
 			<div class="step-line"></div>
 			<div class="step-card">
 				<div class="step-number">3</div>
-				<h3>Tu crées ta dynamique</h3>
-				<p>La tribu te présente l'offre sur son téléphone pour en profiter lors du passage en caisse.</p>
+				<h3>Vous créez votre dynamique</h3>
+				<p>La tribu vous présente l'offre sur son téléphone pour en profiter lors du passage en caisse.</p>
 			</div>
 		</div>
 	</section>
@@ -147,29 +147,29 @@
 	<section class="showcase-section">
 		<h2 class="section-title">L'application "All-in-one" de l'ouest Lyonnais</h2>
 		<p class="section-subtitle">
-			Une interface moderne et intuitive qui met ton commerce en valeur.
+			Une interface moderne et intuitive qui met votre commerce en valeur.
 		</p>
 
 		<div class="app-screens">
 			<div class="screen-item" in:fly={{ y: 50, duration: 800 }}>
 				<div class="phone-shell small-phone">
-					<img src={maVitrine} alt="Ta vitrine" class="mockup-full-img" />
+					<img src={maVitrine} alt="Votre vitrine" class="mockup-full-img" />
 				</div>
-				<div class="screen-caption">Ta vitrine</div>
+				<div class="screen-caption">Votre vitrine</div>
 			</div>
 			
 			<div class="screen-item center-screen" in:fly={{ y: 50, duration: 800, delay: 200 }}>
 				<div class="phone-shell">
-					<img src={monOffre} alt="Ton offre" class="mockup-full-img" />
+					<img src={monOffre} alt="Votre offre" class="mockup-full-img" />
 				</div>
-				<div class="screen-caption">Ton offre</div>
+				<div class="screen-caption">Votre offre</div>
 			</div>
 			
 			<div class="screen-item" in:fly={{ y: 50, duration: 800, delay: 400 }}>
 				<div class="phone-shell small-phone">
-					<img src={monInterface} alt="Ton interface de gestion" class="mockup-full-img" />
+					<img src={monInterface} alt="Votre interface de gestion" class="mockup-full-img" />
 				</div>
-				<div class="screen-caption">Ton interface de gestion</div>
+				<div class="screen-caption">Votre interface de gestion</div>
 			</div>
 		</div>
 	</section>
@@ -177,7 +177,7 @@
 	<!-- EXAMPLES SECTION -->
 	<section class="examples-section">
 		<h2 class="section-title">Des exemples concrets</h2>
-		<p class="section-subtitle">Quel que soit ton métier, tu as une offre à proposer.</p>
+		<p class="section-subtitle">Quel que soit votre métier, vous avez une offre à proposer.</p>
 
 		<div class="examples-grid">
 			<!-- Example 1 -->

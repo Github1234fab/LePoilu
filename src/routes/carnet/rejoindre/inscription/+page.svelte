@@ -51,7 +51,7 @@
 				'Photos',
 				'Horaires',
 				'Lien web',
-				"Offre promotionnelle pour tes clients (sur présentation de l'app)",
+				"Offre promotionnelle pour vos clients (sur présentation de l'app)",
 				"Bouton d'appel",
 				'Meilleure visibilité'
 			]
@@ -169,7 +169,7 @@
 		try {
 			// 0. Validate SIRET
 			if (!isLuhnValid(form.siret)) {
-				throw new Error('Le numéro SIRET est invalide. Veuillez vérifier ta saisie.');
+				throw new Error('Le numéro SIRET est invalide. Veuillez vérifier votre saisie.');
 			}
 
 			// 1. Authentification (Forced Permanent Account)
@@ -274,19 +274,19 @@
 </script>
 
 <svelte:head>
-	<title>Crée ta vitrine - Le Poilu</title>
+	<title>Créez votre vitrine - Le Poilu</title>
 </svelte:head>
 
 <div class="page-wrapper">
 	<div class="form-container-centered">
 		<div class="form-header-centered">
-			<h1>Crée ta vitrine sur Le Poilu</h1>
-			<p>Rejoins le réseau des commerçants du Poilu en quelques clics.</p>
+			<h1>Créez votre vitrine sur Le Poilu</h1>
+			<p>Rejoignez le réseau des commerçants du Poilu en quelques clics.</p>
 		</div>
 
 		<div class="form-card">
 			<div class="form-header">
-				<h2>Ta Fiche Commerce</h2>
+				<h2>Votre Fiche Commerce</h2>
 				<div class="toggle-container">
 					<button
 						class="toggle-btn {selectedPlan === 'basic' ? 'active' : ''}"
@@ -354,7 +354,7 @@
 
 				<div class="form-row grid-2">
 					<div class="input-group">
-						<label for="contact">Ton nom</label>
+						<label for="contact">Votre nom</label>
 						<input type="text" id="contact" bind:value={form.contactName} required />
 					</div>
 					<div class="input-group">
@@ -389,12 +389,12 @@
 
 						<div class="form-row">
 							<div class="input-group">
-								<label for="description">Description de ton activité</label>
+								<label for="description">Description de votre activité</label>
 								<textarea
 									id="description"
 									bind:value={form.description}
 									rows="3"
-									placeholder="Présente ton activité..."
+									placeholder="Présentez votre activité..."
 								></textarea>
 							</div>
 						</div>

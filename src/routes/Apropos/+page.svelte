@@ -7,7 +7,7 @@
 	<title>À propos — Le Poilu</title>
 	<meta
 		name="description"
-		content="Le Poilu est une application locale pour découvrir et publier des événements près de chez toi."
+		content="Le Poilu est une application locale pour découvrir et publier des événements près de chez vous."
 	/>
 </svelte:head>
 

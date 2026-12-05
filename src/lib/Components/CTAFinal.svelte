@@ -13,7 +13,7 @@
 	<div class="cta-container">
 		<h2 class="cta-title">Prêt à découvrir tous les évènements <br> de l'Ouest-Lyonnais ?</h2>
 		<p class="cta-description">
-			Rejoins des milliers d'utilisateurs et ne rate plus jamais aucun événement
+			Rejoignez des milliers d'utilisateurs et ne ratez plus jamais aucun événement
 		</p>
 		<img class="poilu-face" src={PoiluFace} alt="Perosnnage le poilu de face" />
 		<div class="container_cta-stats">
@@ -33,7 +33,7 @@
 			</div>
 		</div>
 		<p class="cta-description">
-			Télécharge le Poilu et commence à explorer tout ce qui se passe dans ta région, dès
+			Téléchargez le Poilu et commencez à explorer tout ce qui se passe dans votre région, dès
 			aujourd'hui !
 		</p>
 		<div class="cta-buttons">

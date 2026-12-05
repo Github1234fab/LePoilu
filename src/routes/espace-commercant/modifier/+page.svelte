@@ -100,7 +100,7 @@
 			}
 		} catch (error) {
 			console.error('Error fetching sponsor:', error);
-			errorMsg = 'Impossible de charger tes données.';
+			errorMsg = 'Impossible de charger vos données.';
 		} finally {
 			loading = false;
 		}
@@ -193,14 +193,14 @@
 		<header class="edit-header">
 			<h1>Modifier ma fiche</h1>
 			<p>
-				Mets à jour les informations de ta vitrine visible par les utilisateurs du Poilu.
+				Mettez à jour les informations de votre vitrine visible par les utilisateurs du Poilu.
 			</p>
 		</header>
 
 		{#if loading}
 			<div class="loading-state">
 				<div class="spinner"></div>
-				<p>Chargement de tes données...</p>
+				<p>Chargement de vos données...</p>
 			</div>
 		{:else if sponsor}
 			<div class="edit-form-wrapper" in:fade>
@@ -259,13 +259,13 @@
 					</div>
 
 					<div class="input-field">
-						<label for="description">Décris ton activité <span>*</span></label>
+						<label for="description">Décrivez votre activité <span>*</span></label>
 						<textarea
 							id="description"
 							bind:value={description}
 							maxlength="300"
 							rows="5"
-							placeholder="Tes spécialités, l'aspect unique de ton commerce..."
+							placeholder="Vos spécialités, l'aspect unique de votre commerce..."
 						></textarea>
 						<div class="field-footer">
 							<span class="hint">💡 Sois concis et percutant</span>
@@ -289,7 +289,7 @@
 						</div>
 						<div class="input-field">
 							<label for="email">Email public <span>*</span></label>
-							<input type="email" id="email" bind:value={email} placeholder="contact@ton-commerce.fr" />
+							<input type="email" id="email" bind:value={email} placeholder="contact@votre-commerce.fr" />
 						</div>
 						<div class="input-field full-width">
 							<label for="website">
@@ -301,7 +301,7 @@
 								id="website"
 								bind:value={website}
 								disabled={!isPremium}
-								placeholder="https://ton-site.fr"
+								placeholder="https://votre-site.fr"
 							/>
 							{#if !isPremium}
 								<p class="field-info">L'ajout d'un site web est réservé aux abonnés Premium.</p>
@@ -324,7 +324,7 @@
 
 					{#if hasHours}
 						<div class="hours-container" in:slide>
-							<p class="hours-hint">Indique tes tranches horaires (ex: 9h-12h / 14h-18h).</p>
+							<p class="hours-hint">Indiquez vos tranches horaires (ex: 9h-12h / 14h-18h).</p>
 							
 							<div class="hours-grid">
 								<div class="day-row">

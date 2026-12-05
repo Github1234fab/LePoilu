@@ -106,7 +106,7 @@
 	{#if loading}
 		<div class="loading-full">
 			<div class="spinner-large"></div>
-			<p>Chargement de l'univers de {sponsor?.businessName || 'ton commerce'}...</p>
+			<p>Chargement de l'univers de {sponsor?.businessName || 'votre commerce'}...</p>
 		</div>
 	{:else if sponsor}
 		<!-- Floating Back & Share -->
@@ -170,7 +170,7 @@
 			{#if sponsor.isModel}
 				<div class="demo-banner" in:slide>
 					<InformationCircleIcon />
-					<p>Ceci est un modèle de démonstration pour ton futur espace.</p>
+					<p>Ceci est un modèle de démonstration pour votre futur espace.</p>
 				</div>
 			{/if}
 
