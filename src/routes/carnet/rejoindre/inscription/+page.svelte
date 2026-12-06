@@ -40,8 +40,8 @@
 		},
 		premium: {
 			name: 'Premium',
-			price: '39,90 €',
-			amount: '39,90 €',
+			price: '29,90 €',
+			amount: '29,90 €',
 			features: [
 				'Fiche complète',
 				'Nom du commerce',

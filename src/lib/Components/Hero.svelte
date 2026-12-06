@@ -27,9 +27,9 @@
 				<span class="chip-icon">🏷️</span>
 				<span>Voir les Vitrines</span>
 			</a> -->
-			<a href="/carnet/rejoindre" class="chip chip-merchant">
-				<span class="chip-icon">🏪</span>
-				<span>Création de vitrine</span>
+			<a href="/carnet" class="chip chip-merchant">
+				<span class="chip-icon"><i class="fa-solid fa-store"></i></span>
+				<span>Les Vitrines</span>
 			</a>
 		</div>
 

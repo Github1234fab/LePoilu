@@ -7,7 +7,7 @@
 		updateProfile,
 		sendPasswordResetEmail
 	} from 'firebase/auth';
-	import { doc, getDoc, collection, query, where, getDocs, setDoc, documentId } from 'firebase/firestore';
+	import { doc, getDoc, collection, query, where, orderBy, getDocs, setDoc, addDoc, updateDoc, increment, serverTimestamp, documentId } from 'firebase/firestore';
 	import { getFavoriteSponsors } from '$lib/favorites';
 	import HeartIcon from '$lib/Components/icons/HeartIcon.svelte';
 	import FavoriteHeart from '$lib/Components/FavoriteHeart.svelte';
@@ -34,6 +34,63 @@
 	let favoriteSponsorsData = [];
 	let loadingFavorites = false;
 	let activeTab = 'merchant'; // 'merchant' or 'favorites'
+
+	const defaultRewards = [
+		{ poils: 30, title: '1 café ou viennoiserie offerte', partner: 'Partenaires locaux' },
+		{ poils: 50, title: 'Bon d’achat de 10 €', partner: 'Ressourcerie & partenaires' },
+		{ poils: 100, title: '2 places de cinéma', partner: 'Cinémas Ouest Lyonnais' }
+	];
+	let monthlyRewards = defaultRewards;
+
+	$: userPoils = userData?.poils || 0;
+	$: userTotalPoils = userData?.totalPoils || userData?.poils || 0;
+	$: userRank =
+		userTotalPoils >= 300
+			? 'Chef de Tribu'
+			: userTotalPoils >= 150
+				? 'Explorateur'
+				: userTotalPoils >= 50
+					? 'Habitué'
+					: 'Curieux';
+
+	let redeemingReward = null;
+	let lastVoucher = null;
+
+	async function redeemReward(reward) {
+		if (!user || userPoils < reward.poils || redeemingReward) return;
+		if (!confirm(`Échanger ${reward.poils} Poils contre « ${reward.title} » ?`)) return;
+
+		redeemingReward = reward.title;
+		try {
+			const code = 'POILU-' + Math.floor(1000 + Math.random() * 9000);
+			await addDoc(collection(db, 'PoilsRedemptions'), {
+				userId: user.uid,
+				userEmail: user.email || '',
+				rewardTitle: reward.title,
+				partner: reward.partner,
+				poilsCost: reward.poils,
+				code,
+				status: 'active',
+				createdAt: serverTimestamp()
+			});
+
+			const userRef = doc(db, 'Users', user.uid);
+			await updateDoc(userRef, {
+				poils: increment(-reward.poils)
+			});
+
+			userData = {
+				...userData,
+				poils: Math.max(0, userPoils - reward.poils)
+			};
+			lastVoucher = { title: reward.title, code, partner: reward.partner };
+		} catch (err) {
+			console.error('Erreur échange Poils:', err);
+			alert("Impossible de finaliser l'échange pour le moment. Veuillez réessayer.");
+		} finally {
+			redeemingReward = null;
+		}
+	}
 
 	// Form State
 	let email = '';
@@ -79,6 +136,20 @@
 
 	async function fetchUserData(uid) {
 		try {
+			// 0. Fetch Monthly Poils Rewards (fallback to defaults if empty)
+			try {
+				const rewardsQ = query(collection(db, 'PoilsRewards'), orderBy('poils', 'asc'));
+				const rewardsSnap = await getDocs(rewardsQ);
+				const loadedRewards = rewardsSnap.docs
+					.map((d) => ({ id: d.id, ...d.data() }))
+					.filter((r) => r.active !== false);
+				if (loadedRewards.length > 0) {
+					monthlyRewards = loadedRewards;
+				}
+			} catch (e) {
+				console.warn('Utilisation des récompenses par défaut:', e);
+			}
+
 			// 1. Fetch User Profile
 			const docRef = doc(db, 'Users', uid);
 			const docSnap = await getDoc(docRef);
@@ -523,6 +594,15 @@
 												<ChevronRightIcon class="chevron" />
 											</a>
 
+											<a href="/espace-commercant/qr-code" class="pro-action-card">
+												<div class="card-icon"><i class="fa-solid fa-qrcode"></i></div>
+												<div class="card-text">
+													<h4>Mon QR Code en caisse</h4>
+													<p>{sponsorData.poilsScansCount || 0} scan(s) Poils</p>
+												</div>
+												<ChevronRightIcon class="chevron" />
+											</a>
+
 											{#if sponsorData.status === 'approved'}
 												<a href={`/carnet/${sponsorData.id}`} target="_blank" class="pro-action-card preview">
 													<div class="card-icon preview"><EyeIcon /></div>
@@ -533,6 +613,68 @@
 													<ChevronRightIcon class="chevron" />
 												</a>
 											{/if}
+										</div>
+									</div>
+								</section>
+
+								<!-- MES POILS SECTION -->
+								<section class="management-box poils-box">
+									<header class="box-header poils-header">
+										<div class="header-text">
+											<span class="box-pill poils-pill">RANG : {userRank.toUpperCase()}</span>
+											<h2>Mes Poils</h2>
+											<p class="box-subtitle">
+												{userTotalPoils} Poils cumulés au total • Échangez vos Poils disponibles contre des cadeaux
+											</p>
+										</div>
+
+										<div class="poils-counter-card">
+											<span class="poils-counter-value">{userPoils}</span>
+											<span class="poils-counter-label">Poils disponibles</span>
+										</div>
+									</header>
+
+									<div class="box-content">
+										{#if lastVoucher}
+											<div class="voucher-banner">
+												<div>
+													<strong>🎉 Récompense débloquée : {lastVoucher.title}</strong>
+													<p>Présentez ce code chez le partenaire ({lastVoucher.partner}) :</p>
+												</div>
+												<span class="voucher-code">{lastVoucher.code}</span>
+											</div>
+										{/if}
+
+										<div class="poils-rewards-list">
+											{#each monthlyRewards as reward}
+												<div class="poils-reward-row" class:unlocked={userPoils >= reward.poils}>
+													<div class="poils-reward-info">
+														<span class="poils-cost-badge">{reward.poils} Poils</span>
+														<div>
+															<h4>{reward.title}</h4>
+															<p>{reward.partner}</p>
+														</div>
+													</div>
+													<div class="poils-reward-status">
+														{#if userPoils >= reward.poils}
+															<button
+																type="button"
+																class="btn-redeem"
+																disabled={redeemingReward === reward.title}
+																on:click={() => redeemReward(reward)}
+															>
+																{redeemingReward === reward.title ? 'Échange...' : 'Échanger'}
+															</button>
+														{:else}
+															<span class="status-locked">Encore {reward.poils - userPoils} Poils</span>
+														{/if}
+													</div>
+												</div>
+											{/each}
+										</div>
+
+										<div class="poils-footer-link">
+											<a href="/les-poils">Comment gagner des Poils ? →</a>
 										</div>
 									</div>
 								</section>
@@ -1931,5 +2073,169 @@
 	@media (max-width: 600px) {
 		.promo-content { flex-direction: column; text-align: center; }
 		.favorites-grid { grid-template-columns: 1fr; }
+	}
+	/* POILS BOX */
+	.poils-header {
+		background: linear-gradient(135deg, #ff6101 0%, #e8843c 100%) !important;
+		color: white;
+	}
+
+	.poils-pill {
+		background: rgba(255, 255, 255, 0.22) !important;
+		color: white !important;
+	}
+
+	.poils-header h2,
+	.poils-header .box-subtitle {
+		color: white !important;
+	}
+
+	.poils-counter-card {
+		background: rgba(255, 255, 255, 0.18);
+		border: 1px solid rgba(255, 255, 255, 0.35);
+		border-radius: 16px;
+		padding: 0.75rem 1.25rem;
+		text-align: center;
+		min-width: 120px;
+	}
+
+	.poils-counter-value {
+		display: block;
+		font-family: var(--FFTitle);
+		font-size: 2rem;
+		font-weight: 900;
+		line-height: 1;
+		color: white;
+	}
+
+	.poils-counter-label {
+		font-size: 0.75rem;
+		font-weight: 700;
+		opacity: 0.9;
+		color: white;
+	}
+
+	.poils-rewards-list {
+		display: flex;
+		flex-direction: column;
+		gap: 0.75rem;
+		margin-bottom: 1.25rem;
+	}
+
+	.poils-reward-row {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1rem;
+		padding: 0.9rem 1.1rem;
+		border-radius: 14px;
+		background: #f8fafc;
+		border: 1px solid #e2e8f0;
+		flex-wrap: wrap;
+	}
+
+	.poils-reward-row.unlocked {
+		background: #f0fdf4;
+		border-color: #86efac;
+	}
+
+	.poils-reward-info {
+		display: flex;
+		align-items: center;
+		gap: 0.9rem;
+	}
+
+	.poils-cost-badge {
+		background: #fff7ed;
+		color: #ff6101;
+		font-weight: 900;
+		font-size: 0.82rem;
+		padding: 0.35rem 0.75rem;
+		border-radius: 999px;
+		white-space: nowrap;
+	}
+
+	.poils-reward-info h4 {
+		margin: 0;
+		font-size: 0.95rem;
+		font-weight: 800;
+		color: #1e293b;
+	}
+
+	.poils-reward-info p {
+		margin: 2px 0 0;
+		font-size: 0.8rem;
+		color: #64748b;
+	}
+
+	.btn-redeem {
+		background: #10b981;
+		color: white;
+		border: none;
+		font-weight: 800;
+		font-size: 0.82rem;
+		padding: 0.45rem 1rem;
+		border-radius: 999px;
+		cursor: pointer;
+		transition: background 0.2s;
+	}
+
+	.btn-redeem:hover {
+		background: #059669;
+	}
+
+	.btn-redeem:disabled {
+		opacity: 0.6;
+		cursor: wait;
+	}
+
+	.voucher-banner {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1rem;
+		flex-wrap: wrap;
+		background: #ecfdf5;
+		border: 1.5px solid #34d399;
+		border-radius: 14px;
+		padding: 1rem 1.25rem;
+		margin-bottom: 1.25rem;
+		color: #065f46;
+	}
+
+	.voucher-banner p {
+		margin: 4px 0 0;
+		font-size: 0.82rem;
+	}
+
+	.voucher-code {
+		background: #065f46;
+		color: white;
+		font-weight: 900;
+		font-size: 1rem;
+		letter-spacing: 1px;
+		padding: 0.45rem 0.95rem;
+		border-radius: 10px;
+	}
+
+	.status-locked {
+		color: #64748b;
+		font-weight: 700;
+		font-size: 0.8rem;
+	}
+
+	.poils-footer-link {
+		text-align: right;
+	}
+
+	.poils-footer-link a {
+		color: #ff6101;
+		font-weight: 700;
+		font-size: 0.9rem;
+		text-decoration: none;
+	}
+
+	.poils-footer-link a:hover {
+		text-decoration: underline;
 	}
 </style>

@@ -9,7 +9,7 @@
             <span class="badge">LES VITRINES LOCALES</span>
             <h2 class="section-title">Profitez des offres exclusives de vos commerçants locaux.</h2>
             <p class="section-desc">
-                Consultez les vitrines du Poilu, et présentez l'appli en caisse pour en profiter !
+                Présentez l'appli en caisse, scannez le QR code et gagnez des poils !
             </p>
         </header>
 

@@ -35,6 +35,7 @@
 					<li><a href="/Concept" class="footer-link">Le Concept</a></li>
 					<li><a href="/Telecharger" class="footer-link">Télécharger</a></li>
 					<li><a href="/Tarifs" class="footer-link">Publier un événement</a></li>
+					<li><a href="/les-poils" class="footer-link">Les Poils</a></li>
 				</ul>
 			</div>
 

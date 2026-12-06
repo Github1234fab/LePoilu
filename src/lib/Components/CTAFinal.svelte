@@ -32,6 +32,12 @@
 				</div>
 			</div>
 		</div>
+		<div class="cta-quick-links">
+			<a href="/Telecharger" class="cta-link-btn">Les évènements</a>
+			<a href="/carnet" class="cta-link-btn">Les vitrines</a>
+			<a href="/Tarifs" class="cta-link-btn">Publier un évènement</a>
+			<a href="/carnet/rejoindre" class="cta-link-btn">Créer une vitrine</a>
+		</div>
 		<p class="cta-description">
 			Téléchargez le Poilu et commencez à explorer tout ce qui se passe dans votre région, dès
 			aujourd'hui !
@@ -102,6 +108,36 @@
 		margin-bottom: var(--spacing-xl);
 		box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.15);
 	}
+	.cta-quick-links {
+		display: flex;
+		flex-direction: row;
+		flex-wrap: nowrap;
+		justify-content: center;
+		align-items: center;
+		gap: var(--spacing-sm);
+		margin-bottom: var(--spacing-md);
+	}
+
+	.cta-link-btn {
+		background-color: white;
+		color: #ff6101;
+		font-family: var(--FFTitle);
+		font-weight: 800;
+		font-size: 0.95rem;
+		padding: 0.8rem 1.4rem;
+		border-radius: 999px;
+		text-decoration: none;
+		white-space: nowrap;
+		box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+		transition: transform var(--transition-normal), box-shadow var(--transition-normal), background-color var(--transition-normal);
+	}
+
+	.cta-link-btn:hover {
+		transform: translateY(-3px);
+		box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+		background-color: #fff7ed;
+	}
+
 	.hero-cta {
 		display: flex;
 		gap: var(--spacing-md);
@@ -173,6 +209,9 @@
 	}
 
 	@media (max-width: 768px) {
+		.cta-quick-links {
+			flex-wrap: wrap;
+		}
 		.cta-stats {
 			flex-direction: column;
 		}

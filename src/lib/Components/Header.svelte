@@ -1,6 +1,7 @@
 <script>
 	// export let appName = 'Le Poilu';
 	import Poilu from '../assets/lePoilu.png';
+	import PoilsTuft from './PoilsTuft.svelte';
 	import { auth } from '$lib/firebase';
 	import { onMount } from 'svelte';
 
@@ -34,6 +35,10 @@
 			<a href="/Tarifs" class="nav-link nav-publish">Publication d'évènement</a>
 			<a href="/carnet/rejoindre" class="nav-link nav-merchant">Création de vitrine</a>
 			<a href="/carnet" class="nav-link nav-deals">Les Vitrines</a>
+			<a href="/les-poils" class="nav-link nav-poils">
+				<span class="poils-label">Les Poils</span>
+				<span class="poils-underline-wrap"><PoilsTuft variant="underline" /></span>
+			</a>
 			<a href="/Concept" class="nav-link">Le Concept</a>
 			<a href="/Apropos" class="nav-link">À propos</a>
 			<a href="/Contact" class="nav-link">Contact</a>
@@ -76,6 +81,10 @@
 			<a href="/Tarifs" class="nav-link-mobile nav-publish-mobile" on:click={closeMenu}>Publication d'évènement</a>
 			<a href="/carnet/rejoindre" class="nav-link-mobile nav-merchant-mobile" on:click={closeMenu}>Création de vitrine</a>
 			<a href="/carnet" class="nav-link-mobile nav-deals-mobile" on:click={closeMenu}>Les Vitrines</a>
+			<a href="/les-poils" class="nav-link-mobile nav-poils-mobile" on:click={closeMenu}>
+				<span class="poils-label">Les Poils</span>
+				<span class="poils-underline-wrap mobile"><PoilsTuft variant="underline" /></span>
+			</a>
 			<a href="/Concept" class="nav-link-mobile" on:click={closeMenu}>Le Concept</a>
 			<a href="/Apropos" class="nav-link-mobile" on:click={closeMenu}>À propos</a>
 			<a href="/Contact" class="nav-link-mobile" on:click={closeMenu}>Contact</a>
@@ -421,5 +430,33 @@
 		.user-link i {
 			font-size: 40px;
 		}
+	}
+	.nav-poils {
+		display: inline-flex;
+		flex-direction: column;
+		align-items: center;
+		line-height: 1.1;
+		color: #7c2d12 !important;
+		font-weight: 800;
+		position: relative;
+		padding-bottom: 4px;
+	}
+
+	.nav-poils-mobile {
+		display: inline-flex;
+		flex-direction: column;
+		align-items: center;
+		color: #7c2d12 !important;
+		font-weight: 800;
+	}
+
+	.poils-underline-wrap {
+		display: block;
+		width: 105%;
+		margin-top: 1px;
+	}
+
+	.poils-underline-wrap.mobile {
+		width: 90px;
 	}
 </style>

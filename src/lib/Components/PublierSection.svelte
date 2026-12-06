@@ -7,12 +7,12 @@
 	<div class="benefit-item">
 		<i class="fa-solid fa-bullhorn benefit-icon"></i>
 		<h3>Visibilité locale</h3>
-		<p>Plus de 500 utilisateurs actifs dans l'Ouest Lyonnais.</p>
+		<p>Le Poilu couvre 80 communes de l'ouest Lyonnais.</p>
 	</div>
 	<div class="benefit-item">
 		<i class="fa-solid fa-bolt benefit-icon"></i>
 		<h3>Parution Flash</h3>
-		<p>Votre évènement en ligne en moins de 2 minutes.</p>
+		<p>Votre évènement en ligne en 1 minute.</p>
 	</div>
 	<div class="benefit-item">
 		<i class="fa-solid fa-mobile-screen benefit-icon"></i>
@@ -25,7 +25,7 @@
 	<a href="/Tarifs" class="cta-card card-event">
 		<span class="card-icon">📅</span>
 		<span class="card-title">Prêt à publier ?</span>
-		<span class="card-desc">Asso, club ou particulier : diffusez votre évènement dès maintenant.</span>
+		<!-- <span class="card-desc">Asso, club ou particulier : diffusez votre évènement dès maintenant.</span> -->
 		<span class="card-cta">Publier mon évènement →</span>
 	</a>
 </div>
@@ -101,12 +101,6 @@
 		font-size: 1.8rem;
 		color: var(--textDark);
 		margin-bottom: 0.5rem;
-	}
-
-	.card-desc {
-		font-size: 1.1rem;
-		color: #64748b;
-		margin-bottom: 2rem;
 	}
 
 	.card-cta {

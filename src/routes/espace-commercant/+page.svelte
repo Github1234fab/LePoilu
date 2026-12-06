@@ -225,7 +225,7 @@
 								<h3 class="text-primary">Boost & Bons Plans</h3>
 								<p class="plan-tagline">L'atout majeur pour attirer du monde en boutique.</p>
 								<div class="plan-price-box text-primary">
-									<span class="currency">39.90€</span>
+									<span class="currency">29.90€</span>
 									<span class="period">/mois</span>
 								</div>
 							</div>

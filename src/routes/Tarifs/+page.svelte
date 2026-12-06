@@ -1,5 +1,6 @@
 <script>
 	import PoiluJumelles from '../../lib/assets/Poilu-jumelles.png';
+	import CarteTerritoire from '../../lib/assets/Carte_territoire_le_poilu.jpg';
 	import { fade } from 'svelte/transition';
 
 	const includedFeatures = [
@@ -45,8 +46,8 @@
 				<span class="eyebrow">ORGANISEZ, PUBLIEZ, RAYONNEZ</span>
 				<h1>Propulsez votre événement au cœur de la vie locale.</h1>
 				<p>
-					Le Poilu regroupe des milliers d'utilisateurs passionnés par l'Ouest Lyonnais.
-					Publiez votre événement gratuitement ici et apparaissez instantanément sur leur application mobile préférée, Le Poilu.
+					Le Poilu couvre 80 communes de l'Ouest Lyonnais, c'est son territoire !
+					Publiez votre événement gratuitement ici et apparaissez instantanément sur l'application mobile, Le Poilu.
 				</p>
 				<div class="hero-actions">
 					<a href={publishLink} class="btn-primary">Publier</a>
@@ -62,15 +63,23 @@
 	<section id="how" class="strategy-section">
 		<div class="strategy-container">
 			<header class="section-header">
-				<h2>Le pont entre vous et votre audience</h2>
+				<h2>Un territoire - Des évènements - Un agenda</h2>
 				<p>Publier un événement gratuitement n'a jamais été aussi simple</p>
 			</header>
+
+			<div class="territory-map-wrapper">
+				<img
+					class="territory-map"
+					src={CarteTerritoire}
+					alt="Carte du territoire du Poilu dans l'Ouest Lyonnais"
+				/>
+			</div>
 
 			<div class="strategy-grid">
 				<div class="strategy-item">
 					<div class="step-num">1</div>
 					<h3>Créez votre annonce</h3>
-					<p>Remplissez les détails de votre événement confortablement depuis votre ordinateur ou votre mobile.</p>
+					<p>Remplissez les détails de votre événement, joignez un visuel et les liens vers votre site et votre billeterie</p>
 				</div>
 				<div class="strategy-connector">
 					<i class="fa-solid fa-arrow-right"></i>
@@ -78,7 +87,7 @@
 				<div class="strategy-item">
 					<div class="step-num">2</div>
 					<h3>Publication 100% gratuite</h3>
-					<p>Publiez sans frais avec photo, lien vers votre site et lien vers votre billetterie inclus.</p>
+					<p>Pas de frais, pas d'abonnement. Publier votre évènement, modéré en moins de 24h.</p>
 				</div>
 				<div class="strategy-connector">
 					<i class="fa-solid fa-arrow-right"></i>
@@ -96,7 +105,7 @@
 	<section id="publier" class="included-section">
 		<div class="section-header">
 			<h2 class="title-vibrant">Tout est inclus, gratuitement</h2>
-			<p>Associations, mairies, clubs, médiathèques, cinémas, salles de spectacle, commerçants, particuliers, etc. : diffusez vos événements sans frais dans tout l'Ouest Lyonnais.</p>
+			<p>Associations, mairies, clubs, médiathèques, cinémas, salles de spectacle, commerçants, particuliers, etc : diffusez vos événements sans frais dans tout l'Ouest Lyonnais.</p>
 		</div>
 
 		<div class="included-grid">
@@ -255,6 +264,20 @@
 		color: #64748b;
 		font-size: 1.1rem;
 		font-weight: 600;
+	}
+
+	.territory-map-wrapper {
+		display: flex;
+		justify-content: center;
+		margin: 0 auto 3rem;
+	}
+
+	.territory-map {
+		width: 100%;
+		max-width: 420px;
+		height: auto;
+		object-fit: contain;
+		border-radius: 16px;
 	}
 
 	.strategy-grid {

@@ -3,20 +3,20 @@
 	const steps = [
 		{
 			number: '1',
-			title: "Téléchargez l'app",
+			title: "Téléchargez",
 			description:
-				"Disponible sur iOS et Android en un clic.<br><br>L'appli va s'installer toute seule sur votre smartphone !"
+				"Disponible sur iOS et Android en un clic !"
 		},
 		{
 			number: '2',
-			title: 'Consultez les évènements ou créez votre propre évènement.<br><br> Consultez les vitrines ou créez votre vitrine en ligne.',
+			title: 'Consultez',
 			description:
-				'Accédez facilement aux évènements et aux vitrines des commerçants. Vous pouvez aussi créer vos propres évènements ou votre vitrine en ligne.'
+				'Culture, sport, sorties, stages, marchés, brocantes, etc'
 		},
 		{
 			number: '3',
-			title: '',
-			description: 'Ajoutez en favoris, partagez les évènements et les vitrines autour de vous. Utilisez les widgets et les filtres intelligents.'
+			title: 'Profitez',
+			description: 'Ajoutez en favoris, partagez, utilisez les widgets et les filtres intelligents, etc.'
 		}
 	];
 </script>

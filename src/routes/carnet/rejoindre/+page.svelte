@@ -160,14 +160,76 @@
 			
 			<div class="screen-item center-screen" in:fly={{ y: 50, duration: 800, delay: 200 }}>
 				<div class="phone-shell">
-					<img src={monOffre} alt="Votre offre" class="mockup-full-img" />
+					<div class="mock-screen mock-offer-screen">
+						<div class="mock-offer-header">
+							<span class="mock-badge-top">ÉPICERIE FINE</span>
+							<h4>L'Épicerie Gourmande</h4>
+							<p>Brindas • 69126</p>
+						</div>
+						<div class="mock-offer-card">
+							<div class="mock-offer-tag">OFFRE EXCLUSIVE</div>
+							<div class="mock-offer-discount">-20%</div>
+							<p class="mock-offer-desc">sur tout le magasin sur présentation de l'app</p>
+							<div class="mock-offer-btn">DÉCOUVRIR L'OFFRE</div>
+						</div>
+						<div class="mock-offer-about">
+							<h5>Notre Histoire</h5>
+							<p>Produits locaux en direct du producteur : fromages, charcuterie, vins...</p>
+						</div>
+						<div class="mock-offer-actions">
+							<span class="mock-action-primary"><i class="fa-solid fa-phone"></i> Appeler</span>
+							<span class="mock-action-secondary"><i class="fa-solid fa-location-dot"></i> Itinéraire</span>
+						</div>
+					</div>
 				</div>
 				<div class="screen-caption">Votre offre</div>
 			</div>
 			
 			<div class="screen-item" in:fly={{ y: 50, duration: 800, delay: 400 }}>
 				<div class="phone-shell small-phone">
-					<img src={monInterface} alt="Votre interface de gestion" class="mockup-full-img" />
+					<div class="mock-screen mock-dash-screen">
+						<div class="mock-dash-top">
+							<div class="mock-dash-brand">
+								<span class="mock-dash-title">Mon commerce</span>
+								<span class="mock-dash-status">● En ligne</span>
+							</div>
+							<div class="mock-dash-stats">
+								<div class="mock-stat">
+									<strong>248</strong>
+									<span>Vues</span>
+								</div>
+								<div class="mock-stat">
+									<strong>42</strong>
+									<span>Clics</span>
+								</div>
+								<div class="mock-stat">
+									<strong>18</strong>
+									<span>Favoris</span>
+								</div>
+							</div>
+						</div>
+						<div class="mock-dash-menu">
+							<div class="mock-menu-row">
+								<span class="mock-menu-ico blue"><i class="fa-solid fa-pen"></i></span>
+								<span>Modifier ma fiche</span>
+								<i class="fa-solid fa-chevron-right mock-chev"></i>
+							</div>
+							<div class="mock-menu-row">
+								<span class="mock-menu-ico pink"><i class="fa-solid fa-tag"></i></span>
+								<span>Gérer mon offre</span>
+								<i class="fa-solid fa-chevron-right mock-chev"></i>
+							</div>
+							<div class="mock-menu-row">
+								<span class="mock-menu-ico green"><i class="fa-solid fa-images"></i></span>
+								<span>Mes photos</span>
+								<i class="fa-solid fa-chevron-right mock-chev"></i>
+							</div>
+						</div>
+						<div class="mock-dash-footer-card">
+							<span><i class="fa-solid fa-calendar-plus"></i> Publier un événement</span>
+							<small>100% gratuit</small>
+						</div>
+					</div>
 				</div>
 				<div class="screen-caption">Votre interface de gestion</div>
 			</div>
@@ -546,12 +608,12 @@
 		flex-direction: column;
 		align-items: center;
 		gap: 15px;
-		width: 200px;
+		width: 230px;
 	}
 
 	.small-phone {
-		transform: scale(0.9);
-		opacity: 0.9;
+		transform: scale(0.95);
+		opacity: 0.95;
 	}
 
 	.mockup-full-img {
@@ -559,12 +621,258 @@
 		height: 380px;
 		object-fit: cover;
 		object-position: top center;
+		background: #ffffff;
 		display: block;
+	}
+
+	/* HTML/CSS PHONE MOCKUPS */
+	.mock-screen {
+		width: 100%;
+		height: 380px;
+		background: #f8fafc;
+		display: flex;
+		flex-direction: column;
+		text-align: left;
+		font-family: var(--FFBody, system-ui, sans-serif);
+		overflow: hidden;
+	}
+
+	.mock-offer-header {
+		background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+		color: white;
+		padding: 16px 14px 14px;
+	}
+
+	.mock-badge-top {
+		display: inline-block;
+		background: rgba(255, 255, 255, 0.16);
+		color: #f8fafc;
+		font-size: 0.6rem;
+		font-weight: 800;
+		letter-spacing: 0.6px;
+		padding: 2px 7px;
+		border-radius: 999px;
+		margin-bottom: 6px;
+	}
+
+	.mock-offer-header h4 {
+		margin: 0;
+		font-size: 0.95rem;
+		font-weight: 800;
+		color: white;
+	}
+
+	.mock-offer-header p {
+		margin: 2px 0 0;
+		font-size: 0.72rem;
+		opacity: 0.8;
+	}
+
+	.mock-offer-card {
+		margin: 12px 12px 10px;
+		background: linear-gradient(135deg, #fff1f5 0%, #ffe4ec 100%);
+		border: 1.5px solid #f472b6;
+		border-radius: 14px;
+		padding: 12px;
+		text-align: center;
+	}
+
+	.mock-offer-tag {
+		font-size: 0.6rem;
+		font-weight: 800;
+		color: #db2777;
+		letter-spacing: 0.5px;
+	}
+
+	.mock-offer-discount {
+		font-size: 1.7rem;
+		font-weight: 900;
+		color: #be185d;
+		line-height: 1.1;
+		margin: 4px 0;
+	}
+
+	.mock-offer-desc {
+		font-size: 0.7rem;
+		color: #475569;
+		margin: 0 0 10px;
+		line-height: 1.3;
+	}
+
+	.mock-offer-btn {
+		background: #db2777;
+		color: white;
+		font-size: 0.68rem;
+		font-weight: 800;
+		padding: 7px 10px;
+		border-radius: 8px;
+		letter-spacing: 0.4px;
+	}
+
+	.mock-offer-about {
+		padding: 4px 14px 8px;
+		flex: 1;
+	}
+
+	.mock-offer-about h5 {
+		margin: 0 0 4px;
+		font-size: 0.78rem;
+		font-weight: 800;
+		color: #1e293b;
+	}
+
+	.mock-offer-about p {
+		margin: 0;
+		font-size: 0.68rem;
+		color: #64748b;
+		line-height: 1.35;
+	}
+
+	.mock-offer-actions {
+		display: flex;
+		gap: 8px;
+		padding: 10px 12px 12px;
+		background: white;
+		border-top: 1px solid #e2e8f0;
+	}
+
+	.mock-action-primary,
+	.mock-action-secondary {
+		flex: 1;
+		text-align: center;
+		font-size: 0.68rem;
+		font-weight: 700;
+		padding: 7px 6px;
+		border-radius: 8px;
+	}
+
+	.mock-action-primary {
+		background: #db2777;
+		color: white;
+	}
+
+	.mock-action-secondary {
+		background: #f1f5f9;
+		color: #1e293b;
+	}
+
+	/* DASHBOARD MOCKUP */
+	.mock-dash-top {
+		background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+		color: white;
+		padding: 14px 12px;
+	}
+
+	.mock-dash-brand {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		margin-bottom: 12px;
+	}
+
+	.mock-dash-title {
+		font-size: 0.85rem;
+		font-weight: 800;
+	}
+
+	.mock-dash-status {
+		font-size: 0.65rem;
+		font-weight: 700;
+		color: #34d399;
+		background: rgba(16, 185, 129, 0.15);
+		padding: 2px 7px;
+		border-radius: 999px;
+	}
+
+	.mock-dash-stats {
+		display: grid;
+		grid-template-columns: repeat(3, 1fr);
+		gap: 6px;
+	}
+
+	.mock-stat {
+		background: rgba(255, 255, 255, 0.1);
+		border-radius: 10px;
+		padding: 8px 4px;
+		text-align: center;
+	}
+
+	.mock-stat strong {
+		display: block;
+		font-size: 0.92rem;
+		font-weight: 900;
+		color: white;
+	}
+
+	.mock-stat span {
+		font-size: 0.62rem;
+		color: #cbd5e1;
+	}
+
+	.mock-dash-menu {
+		padding: 12px;
+		display: flex;
+		flex-direction: column;
+		gap: 8px;
+		flex: 1;
+	}
+
+	.mock-menu-row {
+		background: white;
+		border: 1px solid #e2e8f0;
+		border-radius: 10px;
+		padding: 9px 10px;
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		font-size: 0.74rem;
+		font-weight: 700;
+		color: #1e293b;
+	}
+
+	.mock-menu-ico {
+		width: 24px;
+		height: 24px;
+		border-radius: 7px;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		font-size: 0.7rem;
+	}
+
+	.mock-menu-ico.blue { background: #eff6ff; color: #2563eb; }
+	.mock-menu-ico.pink { background: #fdf2f8; color: #db2777; }
+	.mock-menu-ico.green { background: #ecfdf5; color: #059669; }
+
+	.mock-chev {
+		margin-left: auto;
+		font-size: 0.65rem;
+		color: #94a3b8;
+	}
+
+	.mock-dash-footer-card {
+		margin: 0 12px 12px;
+		background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+		color: white;
+		border-radius: 10px;
+		padding: 10px 12px;
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		font-size: 0.72rem;
+		font-weight: 700;
+	}
+
+	.mock-dash-footer-card small {
+		background: rgba(255, 255, 255, 0.2);
+		padding: 2px 6px;
+		border-radius: 6px;
+		font-size: 0.6rem;
 	}
 
 	.center-screen {
 		z-index: 2;
-		width: 210px;
+		width: 250px;
 	}
 
 	.center-screen .phone-shell {
