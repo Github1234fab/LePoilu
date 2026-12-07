@@ -36,8 +36,7 @@
 			<a href="/carnet/rejoindre" class="nav-link nav-merchant">Création de vitrine</a>
 			<a href="/carnet" class="nav-link nav-deals">Les Vitrines</a>
 			<a href="/les-poils" class="nav-link nav-poils">
-				<span class="poils-label">Les Poils</span>
-				<span class="poils-underline-wrap"><PoilsTuft variant="underline" /></span>
+				<PoilsTuft variant="nav">Les Poils</PoilsTuft>
 			</a>
 			<a href="/Concept" class="nav-link">Le Concept</a>
 			<a href="/Apropos" class="nav-link">À propos</a>
@@ -82,8 +81,7 @@
 			<a href="/carnet/rejoindre" class="nav-link-mobile nav-merchant-mobile" on:click={closeMenu}>Création de vitrine</a>
 			<a href="/carnet" class="nav-link-mobile nav-deals-mobile" on:click={closeMenu}>Les Vitrines</a>
 			<a href="/les-poils" class="nav-link-mobile nav-poils-mobile" on:click={closeMenu}>
-				<span class="poils-label">Les Poils</span>
-				<span class="poils-underline-wrap mobile"><PoilsTuft variant="underline" /></span>
+				<PoilsTuft variant="nav">Les Poils</PoilsTuft>
 			</a>
 			<a href="/Concept" class="nav-link-mobile" on:click={closeMenu}>Le Concept</a>
 			<a href="/Apropos" class="nav-link-mobile" on:click={closeMenu}>À propos</a>
@@ -128,7 +126,7 @@
 
 	.nav-desktop {
 		display: flex;
-		gap: 1rem;
+		gap: 0.85rem;
 		align-items: center;
 		justify-content: center;
 	}
@@ -139,7 +137,8 @@
 		font-weight: 400;
 		transition: color var(--transition-normal);
 		position: relative;
-		font-size: 0.9rem;
+		font-size: 0.88rem;
+		white-space: nowrap;
 	}
 
 	.nav-link::after {
@@ -199,8 +198,9 @@
 	}
 
 	.nav-avatar-placeholder {
-		width: 50px;
-		height: 50px;
+		width: 36px;
+		height: 36px;
+		margin-left: 0.75rem;
 		border-radius: 50%;
 		background: linear-gradient(135deg, var(--cta), #ff9f43); /* Gradient punchy */
 		color: white;
@@ -209,15 +209,15 @@
 		justify-content: center;
 		font-family: var(--FFTitle); /* Use header font for style */
 		font-weight: 700;
-		font-size: 1.5rem;
+		font-size: 1rem;
 		border: 2px solid white;
-		box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15); /* Soft shadow */
+		box-shadow: 0 3px 8px rgba(0, 0, 0, 0.14); /* Soft shadow */
 		transition: all var(--transition-fast);
 		text-transform: uppercase;
 	}
 
 	.user-link i {
-		font-size: 50px;
+		font-size: 36px;
 		color: var(--cta);
 		transition: all var(--transition-normal);
 	}
@@ -433,30 +433,17 @@
 	}
 	.nav-poils {
 		display: inline-flex;
-		flex-direction: column;
 		align-items: center;
-		line-height: 1.1;
-		color: #7c2d12 !important;
+		color: #1e293b !important;
 		font-weight: 800;
-		position: relative;
-		padding-bottom: 4px;
+		padding: 0 !important;
 	}
 
 	.nav-poils-mobile {
 		display: inline-flex;
-		flex-direction: column;
 		align-items: center;
-		color: #7c2d12 !important;
+		justify-content: center;
+		color: #1e293b !important;
 		font-weight: 800;
-	}
-
-	.poils-underline-wrap {
-		display: block;
-		width: 105%;
-		margin-top: 1px;
-	}
-
-	.poils-underline-wrap.mobile {
-		width: 90px;
 	}
 </style>

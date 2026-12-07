@@ -32,6 +32,7 @@
 	let sponsorData = null;
 	let loading = true;
 	let favoriteSponsorsData = [];
+	let favoriteEventsData = [];
 	let loadingFavorites = false;
 	let activeTab = 'merchant'; // 'merchant' or 'favorites'
 
@@ -113,6 +114,11 @@
 	$: isPasswordValid = passwordRequirements.length && passwordRequirements.uppercase && passwordRequirements.number && passwordRequirements.special;
 
 	onMount(() => {
+		const initialParams = new URLSearchParams(window.location.search);
+		if (initialParams.get('mode') === 'register') {
+			isRegistering = true;
+		}
+
 		const unsubscribe = auth.onAuthStateChanged(async (u) => {
 			user = u;
 			if (user) {
@@ -157,16 +163,18 @@
 				userData = docSnap.data();
 			}
 
-			// 2. Fetch Sponsor Status
+			// 2. Fetch Sponsor Status (reset explicitly to null if user is not a merchant)
 			const q = query(collection(db, 'Sponsors'), where('userId', '==', uid));
 			const querySnapshot = await getDocs(q);
 			if (!querySnapshot.empty) {
 				// Take the first one found (assuming one business per user for now)
 				sponsorData = { id: querySnapshot.docs[0].id, ...querySnapshot.docs[0].data() };
+			} else {
+				sponsorData = null;
 			}
 
-			// 3. Fetch Favorites
-			await fetchFavoriteSponsorsData(uid);
+			// 3. Fetch Favorites (Vitrines + Événements)
+			await Promise.all([fetchFavoriteSponsorsData(uid), fetchFavoriteEventsData(uid)]);
 		} catch (error) {
 		}
 	}
@@ -194,6 +202,16 @@
 			console.error('Error fetching favorite sponsors:', error);
 		} finally {
 			loadingFavorites = false;
+		}
+	}
+
+	async function fetchFavoriteEventsData(uid) {
+		try {
+			const favEventsSnap = await getDocs(collection(db, 'Users', uid, 'favorites'));
+			favoriteEventsData = favEventsSnap.docs.map((d) => ({ id: d.id, ...d.data() }));
+		} catch (error) {
+			console.error('Error fetching favorite events:', error);
+			favoriteEventsData = [];
 		}
 	}
 
@@ -470,43 +488,70 @@
 					</button>
 				</header>
 
-				{#if !sponsorData}
-					<div class="stats-grid">
-						<!-- Only show simple stats for standard users -->
-						<div class="stat-card">
-							<div class="icon-bg">
-								<i class="fa-solid fa-calendar-plus"></i>
-							</div>
-							<div class="stat-content">
-								<h3>Crédits Agenda</h3>
-								<p class="stat-number">
-									{userData?.subscription?.credits || 0}
-								</p>
-								<a href="/acheter-plan?plan=pack10" class="btn-sm">Recharger</a>
-							</div>
-						</div>
-
-						<div class="stat-card">
-							<div class="icon-bg star">
-								<i class="fa-solid fa-bolt"></i>
-							</div>
-							<div class="stat-content">
-								<h3>Pass Agenda</h3>
-								{#if userData?.subscription?.planId === 'unlimited30' && userData.subscription.isActive}
-									<p class="stat-number active">Illimité</p>
-								{:else}
-									<p class="stat-number inactive">Aucun</p>
-									<a href="/acheter-plan?plan=unlimited" class="btn-sm">S'abonner</a>
-								{/if}
-							</div>
-						</div>
-					</div>
-				{/if}
-
-
-
 				<div class="dashboard-content" in:fade>
 					<div class="tab-content" in:fade>
+						<!-- MES POILS SECTION (visible pour tous les utilisateurs) -->
+						<section class="management-box poils-box">
+							<header class="box-header poils-header">
+								<div class="header-text">
+									<span class="box-pill poils-pill">RANG : {userRank.toUpperCase()}</span>
+									<h2>Mes Poils</h2>
+									<p class="box-subtitle">
+										{userTotalPoils} Poils cumulés au total • Échangez vos Poils disponibles contre des cadeaux
+									</p>
+								</div>
+
+								<div class="poils-counter-card">
+									<span class="poils-counter-value">{userPoils}</span>
+									<span class="poils-counter-label">Poils disponibles</span>
+								</div>
+							</header>
+
+							<div class="box-content">
+								{#if lastVoucher}
+									<div class="voucher-banner">
+										<div>
+											<strong>🎉 Récompense débloquée : {lastVoucher.title}</strong>
+											<p>Présentez ce code chez le partenaire ({lastVoucher.partner}) :</p>
+										</div>
+										<span class="voucher-code">{lastVoucher.code}</span>
+									</div>
+								{/if}
+
+								<div class="poils-rewards-list">
+									{#each monthlyRewards as reward}
+										<div class="poils-reward-row" class:unlocked={userPoils >= reward.poils}>
+											<div class="poils-reward-info">
+												<span class="poils-cost-badge">{reward.poils} Poils</span>
+												<div>
+													<h4>{reward.title}</h4>
+													<p>{reward.partner}</p>
+												</div>
+											</div>
+											<div class="poils-reward-status">
+												{#if userPoils >= reward.poils}
+													<button
+														type="button"
+														class="btn-redeem"
+														disabled={redeemingReward === reward.title}
+														on:click={() => redeemReward(reward)}
+													>
+														{redeemingReward === reward.title ? 'Échange...' : 'Échanger'}
+													</button>
+												{:else}
+													<span class="status-locked">Encore {reward.poils - userPoils} Poils</span>
+												{/if}
+											</div>
+										</div>
+									{/each}
+								</div>
+
+								<div class="poils-footer-link">
+									<a href="/les-poils">Comment gagner des Poils ? →</a>
+								</div>
+							</div>
+						</section>
+
 						{#if sponsorData}
 							<div class="merchant-dashboard-section" in:fade>
 								<!-- VITRINE SECTION -->
@@ -617,110 +662,23 @@
 									</div>
 								</section>
 
-								<!-- MES POILS SECTION -->
-								<section class="management-box poils-box">
-									<header class="box-header poils-header">
-										<div class="header-text">
-											<span class="box-pill poils-pill">RANG : {userRank.toUpperCase()}</span>
-											<h2>Mes Poils</h2>
-											<p class="box-subtitle">
-												{userTotalPoils} Poils cumulés au total • Échangez vos Poils disponibles contre des cadeaux
-											</p>
-										</div>
-
-										<div class="poils-counter-card">
-											<span class="poils-counter-value">{userPoils}</span>
-											<span class="poils-counter-label">Poils disponibles</span>
-										</div>
-									</header>
-
-									<div class="box-content">
-										{#if lastVoucher}
-											<div class="voucher-banner">
-												<div>
-													<strong>🎉 Récompense débloquée : {lastVoucher.title}</strong>
-													<p>Présentez ce code chez le partenaire ({lastVoucher.partner}) :</p>
-												</div>
-												<span class="voucher-code">{lastVoucher.code}</span>
-											</div>
-										{/if}
-
-										<div class="poils-rewards-list">
-											{#each monthlyRewards as reward}
-												<div class="poils-reward-row" class:unlocked={userPoils >= reward.poils}>
-													<div class="poils-reward-info">
-														<span class="poils-cost-badge">{reward.poils} Poils</span>
-														<div>
-															<h4>{reward.title}</h4>
-															<p>{reward.partner}</p>
-														</div>
-													</div>
-													<div class="poils-reward-status">
-														{#if userPoils >= reward.poils}
-															<button
-																type="button"
-																class="btn-redeem"
-																disabled={redeemingReward === reward.title}
-																on:click={() => redeemReward(reward)}
-															>
-																{redeemingReward === reward.title ? 'Échange...' : 'Échanger'}
-															</button>
-														{:else}
-															<span class="status-locked">Encore {reward.poils - userPoils} Poils</span>
-														{/if}
-													</div>
-												</div>
-											{/each}
-										</div>
-
-										<div class="poils-footer-link">
-											<a href="/les-poils">Comment gagner des Poils ? →</a>
-										</div>
-									</div>
-								</section>
-
 								<!-- AGENDA SECTION -->
 								<section class="management-box agenda-box">
 									<header class="box-header">
 										<div class="header-text">
-											<span class="box-pill agenda-pill">PUBLICATION</span>
+											<span class="box-pill agenda-pill">PUBLICATION GRATUITE</span>
 											<h2>Agenda & Événements</h2>
-											<p class="box-subtitle">Gérez vos annonces et votre visibilité locale</p>
-										</div>
-										
-										<div class="header-stats">
-											<div class="h-stat">
-												<span class="hs-label">Crédits</span>
-												<span class="hs-value">{userData?.subscription?.credits || 0}</span>
-											</div>
-											<div class="h-stat">
-												<span class="hs-label">Pass</span>
-												<span class="hs-value {userData?.subscription?.isActive ? 'active' : ''}">
-													{userData?.subscription?.isActive ? 'ACTIF' : 'AUCUN'}
-												</span>
-											</div>
+											<p class="box-subtitle">Publiez vos événements gratuitement dans l'Ouest Lyonnais</p>
 										</div>
 									</header>
 
 									<div class="box-content">
 										<div class="pro-actions-grid">
-											<a
-												href={userData?.subscription?.credits > 0 ? '/publier?plan=credit' : '/Tarifs'}
-												class="pro-action-card highlight"
-											>
+											<a href="/publier?plan=premium" class="pro-action-card highlight">
 												<div class="card-icon publish"><i class="fa-solid fa-plus-circle"></i></div>
 												<div class="card-text">
 													<h4>Publier un événement</h4>
-													<p>Utiliser un crédit (Agenda)</p>
-												</div>
-												<ChevronRightIcon class="chevron" />
-											</a>
-											
-											<a href="/acheter-plan" class="pro-action-card">
-												<div class="card-icon shop"><i class="fa-solid fa-cart-shopping"></i></div>
-												<div class="card-text">
-													<h4>Boutique crédits</h4>
-													<p>Recharger mon compte</p>
+													<p>100% gratuit • Photo & liens inclus</p>
 												</div>
 												<ChevronRightIcon class="chevron" />
 											</a>
@@ -732,23 +690,48 @@
 									<span>FIN DE L'ESPACE DE GESTION</span>
 								</div>
 							</div>
-						{:else}
-							<!-- Standard User / Non-Merchant CTA -->
-							<div class="become-pro-cta" in:fade>
-								<div class="pro-cta-card">
-									<div class="pro-badge">ESPACE PRO</div>
-									<div class="cta-inner">
-										<div class="cta-text">
-											<h3>Boostez votre commerce local</h3>
-											<p>Rejoignez Le Carnet et proposez des offres exclusives à la tribu du Poilu.</p>
-										</div>
-										<a href="/carnet/rejoindre" class="btn-cta-pro">
-											En savoir plus <i class="fa-solid fa-arrow-right"></i>
-										</a>
-									</div>
-								</div>
-							</div>
 						{/if}
+
+						<!-- FAVORIS ÉVÉNEMENTS -->
+						<section class="management-box favorites-box">
+							<header class="box-header">
+								<div class="header-text">
+									<span class="box-pill agenda-pill">AGENDA</span>
+									<h2>Mes Événements favoris</h2>
+									<p class="box-subtitle">Vos sorties sauvegardées depuis l'application Le Poilu</p>
+								</div>
+							</header>
+
+							<div class="box-content">
+								{#if favoriteEventsData.length === 0}
+									<div class="empty-favorites">
+										<div class="empty-icon-box">
+											<i class="fa-solid fa-calendar-heart" style="font-size: 2rem; color: #ff6101;"></i>
+										</div>
+										<h4>Aucun événement favori</h4>
+										<p>Likez des événements dans l'application Le Poilu pour les retrouver ici.</p>
+										<a href="/Telecharger" class="btn-primary mini-btn">Télécharger l'app</a>
+									</div>
+								{:else}
+									<div class="fav-events-list">
+										{#each favoriteEventsData as ev}
+											<div class="fav-event-row">
+												<div>
+													<h4>{ev.titre || ev.title || 'Événement'}</h4>
+													<p>
+														{#if ev.date}{ev.date}{/if}
+														{#if ev.ville || ev.lieu} • {ev.ville || ev.lieu}{/if}
+													</p>
+												</div>
+												{#if ev.catégorie || ev.category}
+													<span class="fav-cat">{ev.catégorie || ev.category}</span>
+												{/if}
+											</div>
+										{/each}
+									</div>
+								{/if}
+							</div>
+						</section>
 
 						<section class="management-box favorites-box">
 							<header class="box-header">
@@ -2237,5 +2220,34 @@
 
 	.poils-footer-link a:hover {
 		text-decoration: underline;
+	}
+	.fav-events-list {
+		display: flex;
+		flex-direction: column;
+		gap: 0.75rem;
+	}
+
+	.fav-event-row {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1rem;
+		padding: 0.9rem 1.1rem;
+		border-radius: 14px;
+		background: #f8fafc;
+		border: 1px solid #e2e8f0;
+	}
+
+	.fav-event-row h4 {
+		margin: 0;
+		font-size: 0.95rem;
+		font-weight: 800;
+		color: #1e293b;
+	}
+
+	.fav-event-row p {
+		margin: 2px 0 0;
+		font-size: 0.82rem;
+		color: #64748b;
 	}
 </style>

@@ -91,11 +91,11 @@
 				<span class="eyebrow">LA FIDÉLITÉ LOCALE</span>
 				<h1>Gagnez des Poils chez vos commerçants locaux.</h1>
 				<p>
-					À chaque passage chez un commerçant du Poilu, scannez le QR Code en caisse,
-					cumulez des <strong>Poils</strong> et échangez-les contre de vraies récompenses, sur l'ensemble du territoire des 80 communes de l'Ouest Lyonnais.
+					Pour profiter de l'offre d'un commerçant sur les vitrines du Poilu, scannez le QR Code Poilu, en caisse. Chaque scan vous rapporte des points, les Poils !
+					Cumulez des <strong>Poils</strong> et gagnez des invitations à des évènements ou des lots.
 				</p>
 				<div class="hero-actions">
-					<a href="/compte" class="btn-primary">Créer mon compte gratuit</a>
+					<a href="/compte?mode=register" class="btn-primary">Créer mon compte gratuit</a>
 					<a href="/carnet" class="btn-secondary">Voir les commerçants</a>
 				</div>
 			</div>
@@ -108,11 +108,7 @@
 	<!-- HOW IT WORKS -->
 	<section class="steps-section">
 		<div class="section-header">
-			<h2 class="tuft-heading">
-				<PoilsTuft size={32} />
-				<span>Comment ça marche ?</span>
-				<PoilsTuft size={32} flip />
-			</h2>
+			<h2><PoilsTuft variant="frame">Comment ça marche ?</PoilsTuft></h2>
 			<p>Simple, gratuit et 100 % local : en 3 étapes vous commencez à cumuler.</p>
 		</div>
 
@@ -148,11 +144,7 @@
 	<section class="rewards-section">
 		<div class="section-header">
 			<span class="badge-orange">EXEMPLES DE RÉCOMPENSES</span>
-			<h2 class="tuft-heading">
-				<PoilsTuft size={32} />
-				<span>Ce que vous pouvez débloquer avec vos Poils</span>
-				<PoilsTuft size={32} flip />
-			</h2>
+			<h2><PoilsTuft variant="frame">Ce que vous pouvez débloquer avec vos Poils</PoilsTuft></h2>
 			<p>
 				Chaque mois, de nouveaux cadeaux locaux à échanger directement depuis votre espace
 				<strong>Mon compte</strong>.
@@ -182,11 +174,7 @@
 	<section class="ranks-section">
 		<div class="section-header">
 			<span class="badge-orange">PROGRESSION DE LA TRIBU</span>
-			<h2 class="tuft-heading">
-				<PoilsTuft size={32} />
-				<span>Grimpez les rangs en cumulant des Poils</span>
-				<PoilsTuft size={32} flip />
-			</h2>
+			<h2><PoilsTuft variant="frame">Grimpez les rangs en cumulant des Poils</PoilsTuft></h2>
 			<p>
 				Même lorsque vous échangez vos Poils contre des cadeaux, votre total cumulé reste enregistré
 				et vous permet de débloquer de nouveaux rangs — avec des bonus exclusifs à chaque palier.
@@ -239,11 +227,6 @@
 		color: white;
 		padding: 5rem 1.5rem 6rem;
 		border-radius: 0 0 60px 60px;
-		position: relative;
-		overflow: hidden;
-		background-image:
-			url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='0.09' stroke-width='2.5' stroke-linecap='round'%3E%3Cpath d='M16 32c-2-8 0-15 4-20'/%3E%3Cpath d='M24 34c-1-9 1-16 5-22'/%3E%3Cpath d='M56 66c-2-8 0-14 4-19'/%3E%3Cpath d='M64 68c-1-8 1-15 5-20'/%3E%3C/g%3E%3C/svg%3E"),
-			linear-gradient(135deg, #ff6101 0%, #e8843c 100%);
 	}
 
 	.hero-content {
