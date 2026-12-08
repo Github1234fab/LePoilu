@@ -285,8 +285,8 @@
 				image: '' // Placeholder
 			};
 
-			// 3. Create Document in Firestore 'Submissions'
-			const docRef = await addDoc(collection(db, 'Submissions'), adData);
+			// 3. Create Document in Firestore 'BDDjson'
+			const docRef = await addDoc(collection(db, 'BDDjson'), adData);
 			const submissionId = docRef.id;
 
 			// 3.5. Upload image if provided (for paid plans)
@@ -294,7 +294,7 @@
 				try {
 					const imageUrl = await uploadImageToStorage(ad.image, submissionId);
 					// Update the document with the image URL
-					await updateDoc(doc(db, 'Submissions', submissionId), {
+					await updateDoc(doc(db, 'BDDjson', submissionId), {
 						image: imageUrl
 					});
 				} catch (uploadError) {
@@ -345,7 +345,7 @@
 				});
 
 				// Update the submission to mark it as paid with credit
-				await updateDoc(doc(db, 'Submissions', submissionId), {
+				await updateDoc(doc(db, 'BDDjson', submissionId), {
 					paid: true,
 					tier: 'single',
 					paymentMethod: 'credit'

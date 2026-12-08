@@ -16,19 +16,19 @@
 		{
 			icon: 'fa-solid fa-compass',
 			name: 'Habitué',
-			threshold: '50 Poils cumulés',
+			threshold: '100 Poils cumulés',
 			desc: 'Vous soutenez déjà vos commerçants locaux et profitez de vos premiers cadeaux.'
 		},
 		{
 			icon: 'fa-solid fa-mountain',
 			name: 'Explorateur',
-			threshold: '150 Poils cumulés',
+			threshold: '200 Poils cumulés',
 			desc: "L'Ouest Lyonnais n'a plus de secrets pour vous. De nouveaux avantages vous attendent."
 		},
 		{
 			icon: 'fa-solid fa-crown',
 			name: 'Chef de Tribu',
-			threshold: '300 Poils cumulés',
+			threshold: '400 Poils cumulés',
 			desc: 'Le rang ultime : statut ambassadeur et surprises exclusives de la Tribu.'
 		}
 	];
@@ -95,7 +95,7 @@
 					Cumulez des <strong>Poils</strong> et gagnez des invitations à des évènements ou des lots.
 				</p>
 				<div class="hero-actions">
-					<a href="/compte?mode=register" class="btn-primary">Créer mon compte gratuit</a>
+					<a href="/compte" class="btn-primary">Créer mon compte gratuit</a>
 					<a href="/carnet" class="btn-secondary">Voir les commerçants</a>
 				</div>
 			</div>
@@ -109,7 +109,7 @@
 	<section class="steps-section">
 		<div class="section-header">
 			<h2><PoilsTuft variant="frame">Comment ça marche ?</PoilsTuft></h2>
-			<p>Simple, gratuit et 100 % local : en 3 étapes vous commencez à cumuler.</p>
+			<p>Simple, gratuit et 100 % local : gagnez des poils en 3 étapes.</p>
 		</div>
 
 		<div class="steps-grid">
@@ -133,8 +133,7 @@
 				<div class="step-num">3</div>
 				<h3>Échangez vos Poils</h3>
 				<p>
-					Dès que vous atteignez un palier, échangez vos Poils depuis votre compte contre les
-					récompenses du mois !
+					Dès que vous atteignez un palier de nombre de poils, vous gagnez des lots!
 				</p>
 			</div>
 		</div>
@@ -144,9 +143,9 @@
 	<section class="rewards-section">
 		<div class="section-header">
 			<span class="badge-orange">EXEMPLES DE RÉCOMPENSES</span>
-			<h2><PoilsTuft variant="frame">Ce que vous pouvez débloquer avec vos Poils</PoilsTuft></h2>
+			<h2><PoilsTuft variant="frame">Ce que vous gagnez avec vos Poils</PoilsTuft></h2>
 			<p>
-				Chaque mois, de nouveaux cadeaux locaux à échanger directement depuis votre espace
+				Chaque mois, de nouveaux cadeaux locaux à gagner directement depuis votre espace
 				<strong>Mon compte</strong>.
 			</p>
 		</div>
@@ -176,7 +175,7 @@
 			<span class="badge-orange">PROGRESSION DE LA TRIBU</span>
 			<h2><PoilsTuft variant="frame">Grimpez les rangs en cumulant des Poils</PoilsTuft></h2>
 			<p>
-				Même lorsque vous échangez vos Poils contre des cadeaux, votre total cumulé reste enregistré
+				Votre total de poils cumulé reste enregistré
 				et vous permet de débloquer de nouveaux rangs — avec des bonus exclusifs à chaque palier.
 			</p>
 		</div>
@@ -200,10 +199,10 @@
 		<div class="merchant-box">
 			<div class="merchant-text">
 				<span class="merchant-badge">VOUS ÊTES COMMERÇANT ?</span>
-				<h2>Attirez la tribu du Poilu dans votre boutique.</h2>
+				<h2>installer un chevalet QR code Le Poilu.</h2>
 				<p>
-					En créant votre vitrine sur Le Poilu, vous recevez votre <strong>QR Code en caisse</strong> :
-					il fait connaître votre commerce, valide vos offres exclusives et récompense vos clients en
+					En créant votre vitrine sur Le Poilu, vous recevez votre <strong>chevalet QR Code à poser en caisse</strong> :
+					il valide vos offres exclusives auprès des utilisateurs du Poilu et récompense vos clients en
 					Poils à chaque visite.
 				</p>
 				<div class="merchant-actions">

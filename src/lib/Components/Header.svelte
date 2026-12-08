@@ -442,7 +442,7 @@
 	.nav-poils-mobile {
 		display: inline-flex;
 		align-items: center;
-		justify-content: center;
+		justify-content: flex-start;
 		color: #1e293b !important;
 		font-weight: 800;
 	}

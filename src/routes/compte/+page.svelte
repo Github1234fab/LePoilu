@@ -7,7 +7,7 @@
 		updateProfile,
 		sendPasswordResetEmail
 	} from 'firebase/auth';
-	import { doc, getDoc, collection, query, where, orderBy, getDocs, setDoc, addDoc, updateDoc, increment, serverTimestamp, documentId } from 'firebase/firestore';
+	import { doc, getDoc, collection, query, where, orderBy, getDocs, setDoc, addDoc, updateDoc, arrayRemove, onSnapshot, increment, serverTimestamp, documentId } from 'firebase/firestore';
 	import { getFavoriteSponsors } from '$lib/favorites';
 	import HeartIcon from '$lib/Components/icons/HeartIcon.svelte';
 	import FavoriteHeart from '$lib/Components/FavoriteHeart.svelte';
@@ -33,6 +33,7 @@
 	let loading = true;
 	let favoriteSponsorsData = [];
 	let favoriteEventsData = [];
+	let unsubscribeFavEvents = null;
 	let loadingFavorites = false;
 	let activeTab = 'merchant'; // 'merchant' or 'favorites'
 
@@ -42,6 +43,10 @@
 		{ poils: 100, title: '2 places de cinéma', partner: 'Cinémas Ouest Lyonnais' }
 	];
 	let monthlyRewards = defaultRewards;
+
+	const ADMIN_UIDS = ['EcREZkUCnFhJ3fDwl3TL6MdKelF3'];
+	const ADMIN_EMAILS = ['fabiencbien@gmail.com'];
+	$: isAdmin = !!(user && (ADMIN_UIDS.includes(user.uid) || ADMIN_EMAILS.includes(user.email)));
 
 	$: userPoils = userData?.poils || 0;
 	$: userTotalPoils = userData?.totalPoils || userData?.poils || 0;
@@ -133,11 +138,22 @@
 			} else {
 				userData = null;
 				sponsorData = null;
+				favoriteEventsData = [];
+				if (unsubscribeFavEvents) {
+					unsubscribeFavEvents();
+					unsubscribeFavEvents = null;
+				}
 			}
 			loading = false;
 		});
 
-		return unsubscribe;
+		return () => {
+			unsubscribe();
+			if (unsubscribeFavEvents) {
+				unsubscribeFavEvents();
+				unsubscribeFavEvents = null;
+			}
+		};
 	});
 
 	async function fetchUserData(uid) {
@@ -205,13 +221,60 @@
 		}
 	}
 
-	async function fetchFavoriteEventsData(uid) {
+	function fetchFavoriteEventsData(uid) {
+		if (unsubscribeFavEvents) {
+			unsubscribeFavEvents();
+			unsubscribeFavEvents = null;
+		}
 		try {
-			const favEventsSnap = await getDocs(collection(db, 'Users', uid, 'favorites'));
-			favoriteEventsData = favEventsSnap.docs.map((d) => ({ id: d.id, ...d.data() }));
+			const userRef = doc(db, 'Users', uid);
+			unsubscribeFavEvents = onSnapshot(
+				userRef,
+				async (snap) => {
+					const ids = snap.exists() ? snap.data()?.favoriteEvents || [] : [];
+					if (ids.length === 0) {
+						favoriteEventsData = [];
+						return;
+					}
+					const chunks = [];
+					for (let i = 0; i < ids.length; i += 30) {
+						chunks.push(ids.slice(i, i + 30));
+					}
+					let allEvents = [];
+					for (const chunk of chunks) {
+						const q = query(collection(db, 'BDDjson'), where(documentId(), 'in', chunk));
+						const evSnap = await getDocs(q);
+						allEvents = [...allEvents, ...evSnap.docs.map((d) => ({ id: d.id, ...d.data() }))];
+					}
+					const today = new Date();
+					today.setHours(0, 0, 0, 0);
+					favoriteEventsData = allEvents
+						.filter((ev) => {
+							if (!ev.date) return true;
+							const d = new Date(ev.date);
+							return isNaN(d.getTime()) || d >= today;
+						})
+						.sort((a, b) => new Date(a.date || 0) - new Date(b.date || 0));
+				},
+				(error) => {
+					console.error('Error listening to favoriteEvents:', error);
+					favoriteEventsData = [];
+				}
+			);
 		} catch (error) {
 			console.error('Error fetching favorite events:', error);
 			favoriteEventsData = [];
+		}
+	}
+
+	async function removeFavoriteEvent(eventId) {
+		if (!user) return;
+		try {
+			await updateDoc(doc(db, 'Users', user.uid), {
+				favoriteEvents: arrayRemove(eventId)
+			});
+		} catch (error) {
+			console.error('Error removing favorite event:', error);
 		}
 	}
 
@@ -490,6 +553,15 @@
 
 				<div class="dashboard-content" in:fade>
 					<div class="tab-content" in:fade>
+						{#if isAdmin}
+							<div class="admin-qr-shortcut">
+								<span><i class="fa-solid fa-shield-halved"></i> Administration Le Poilu</span>
+								<a href="/admin/qr-codes" class="btn-admin-qr">
+									<i class="fa-solid fa-qrcode"></i> Gérer & imprimer les QR Codes
+								</a>
+							</div>
+						{/if}
+
 						<!-- MES POILS SECTION (visible pour tous les utilisateurs) -->
 						<section class="management-box poils-box">
 							<header class="box-header poils-header">
@@ -559,7 +631,7 @@
 									<header class="box-header">
 										<div class="box-header-main">
 											<div class="header-text">
-												<span class="box-pill pro-pill">ESPACE PRO</span>
+												<span class="box-pill pro-pill">ESPACE COMMERÇANT</span>
 												<h2>{sponsorData.businessName}</h2>
 												<div class="header-meta">
 													<span class="status-tag {statusInfo.color}">{statusInfo.label}</span>
@@ -639,15 +711,6 @@
 												<ChevronRightIcon class="chevron" />
 											</a>
 
-											<a href="/espace-commercant/qr-code" class="pro-action-card">
-												<div class="card-icon"><i class="fa-solid fa-qrcode"></i></div>
-												<div class="card-text">
-													<h4>Mon QR Code en caisse</h4>
-													<p>{sponsorData.poilsScansCount || 0} scan(s) Poils</p>
-												</div>
-												<ChevronRightIcon class="chevron" />
-											</a>
-
 											{#if sponsorData.status === 'approved'}
 												<a href={`/carnet/${sponsorData.id}`} target="_blank" class="pro-action-card preview">
 													<div class="card-icon preview"><EyeIcon /></div>
@@ -662,38 +725,14 @@
 									</div>
 								</section>
 
-								<!-- AGENDA SECTION -->
-								<section class="management-box agenda-box">
-									<header class="box-header">
-										<div class="header-text">
-											<span class="box-pill agenda-pill">PUBLICATION GRATUITE</span>
-											<h2>Agenda & Événements</h2>
-											<p class="box-subtitle">Publiez vos événements gratuitement dans l'Ouest Lyonnais</p>
-										</div>
-									</header>
-
-									<div class="box-content">
-										<div class="pro-actions-grid">
-											<a href="/publier?plan=premium" class="pro-action-card highlight">
-												<div class="card-icon publish"><i class="fa-solid fa-plus-circle"></i></div>
-												<div class="card-text">
-													<h4>Publier un événement</h4>
-													<p>100% gratuit • Photo & liens inclus</p>
-												</div>
-												<ChevronRightIcon class="chevron" />
-											</a>
-										</div>
-									</div>
-								</section>
-
 								<div class="section-divider bottom-spacing">
-									<span>FIN DE L'ESPACE DE GESTION</span>
+									<span>FIN DE L'ESPACE COMMERÇANT</span>
 								</div>
 							</div>
 						{/if}
 
 						<!-- FAVORIS ÉVÉNEMENTS -->
-						<section class="management-box favorites-box">
+						<section class="management-box fav-events-box">
 							<header class="box-header">
 								<div class="header-text">
 									<span class="box-pill agenda-pill">AGENDA</span>
@@ -723,9 +762,19 @@
 														{#if ev.ville || ev.lieu} • {ev.ville || ev.lieu}{/if}
 													</p>
 												</div>
-												{#if ev.catégorie || ev.category}
-													<span class="fav-cat">{ev.catégorie || ev.category}</span>
-												{/if}
+												<div class="fav-event-right">
+													{#if ev.catégorie || ev.category}
+														<span class="fav-cat">{ev.catégorie || ev.category}</span>
+													{/if}
+													<button
+														type="button"
+														class="btn-remove-fav-ev"
+														aria-label="Retirer des favoris"
+														on:click={() => removeFavoriteEvent(ev.id)}
+													>
+														<i class="fa-solid fa-heart"></i>
+													</button>
+												</div>
 											</div>
 										{/each}
 									</div>
@@ -775,7 +824,12 @@
 														<FavoriteHeart 
 															sponsorId={fav.id} 
 															isFavorite={true} 
-															size={16} 
+															size={16}
+															on:toggle={(e) => {
+																if (!e.detail.isFavorite) {
+																	favoriteSponsorsData = favoriteSponsorsData.filter((s) => s.id !== fav.id);
+																}
+															}}
 														/>
 													</div>
 													<h4>{fav.businessName}</h4>
@@ -788,18 +842,6 @@
 								{/if}
 							</div>
 						</section>
-
-						<div class="apps-promo-card">
-							<div class="promo-content">
-								<div class="promo-text">
-									<h4>Vos favoris partout</h4>
-									<p>Retrouvez vos Vitrines et votre Agenda favoris sur l'application mobile Le Poilu.</p>
-								</div>
-								<div class="promo-links">
-									<a href="/Telecharger" class="btn-secondary small">Télécharger l'app</a>
-								</div>
-							</div>
-						</div>
 					</div>
 				</div>
 			</div>
@@ -1330,6 +1372,10 @@
 		background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%); 
 		border-left: 6px solid #bae6fd;
 	}
+	.fav-events-box .box-header {
+		background: linear-gradient(135deg, #1d4ed8 0%, #1e3a8a 100%);
+		border-left: 6px solid #bfdbfe;
+	}
 	.favorites-box .box-header { 
 		background: linear-gradient(135deg, #be123c 0%, #9f1239 100%); 
 		border-left: 6px solid #fecdd3;
@@ -1367,6 +1413,7 @@
 
 	.pro-box .box-subtitle { color: #cbd5e1; } /* Lighter gray for dark bg */
 	.agenda-box .box-subtitle { color: #e0f2fe; } /* Very light blue */
+	.fav-events-box .box-subtitle { color: #dbeafe; }
 	.favorites-box .box-subtitle { color: #fff1f2; } /* Very light pink */
 
 
@@ -2249,5 +2296,57 @@
 		margin: 2px 0 0;
 		font-size: 0.82rem;
 		color: #64748b;
+	}
+
+	.fav-event-right {
+		display: flex;
+		align-items: center;
+		gap: 0.65rem;
+	}
+
+	.btn-remove-fav-ev {
+		background: white;
+		border: 1px solid #fecdd3;
+		color: #ff4757;
+		width: 34px;
+		height: 34px;
+		border-radius: 50%;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		cursor: pointer;
+		transition: transform 0.15s, background 0.15s;
+	}
+
+	.btn-remove-fav-ev:hover {
+		transform: scale(1.08);
+		background: #fff1f2;
+	}
+
+	.admin-qr-shortcut {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1rem;
+		flex-wrap: wrap;
+		background: #1e293b;
+		color: white;
+		padding: 1rem 1.25rem;
+		border-radius: 16px;
+		margin-bottom: 1.5rem;
+		font-weight: 700;
+	}
+
+	.btn-admin-qr {
+		background: #ff6101;
+		color: white;
+		text-decoration: none;
+		padding: 0.55rem 1.1rem;
+		border-radius: 999px;
+		font-weight: 800;
+		font-size: 0.88rem;
+		display: inline-flex;
+		align-items: center;
+		gap: 0.5rem;
 	}
 </style>

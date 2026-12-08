@@ -3,8 +3,10 @@
     import { toggleSponsorFavorite } from '$lib/favorites';
     import HeartIcon from './icons/HeartIcon.svelte';
     import { goto } from '$app/navigation';
-    import { onMount } from 'svelte';
+    import { onMount, createEventDispatcher } from 'svelte';
     import { fade } from 'svelte/transition';
+
+    const dispatch = createEventDispatcher();
 
     export let sponsorId;
     export let isFavorite = false;
@@ -37,6 +39,7 @@
             const success = await toggleSponsorFavorite(user.uid, sponsorId, isFavorite);
             if (success) {
                 isFavorite = !isFavorite;
+                dispatch('toggle', { sponsorId, isFavorite });
             }
         } catch (error) {
             console.error('Failed to toggle favorite:', error);

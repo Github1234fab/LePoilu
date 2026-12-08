@@ -1,118 +1,38 @@
 <script>
 	import { page } from '$app/stores';
 	import { onMount } from 'svelte';
-	import { fade, fly } from 'svelte/transition';
-	import { auth, db } from '$lib/firebase';
-	import {
-		doc,
-		getDoc,
-		setDoc,
-		addDoc,
-		collection,
-		updateDoc,
-		increment,
-		serverTimestamp
-	} from 'firebase/firestore';
+	import { fly } from 'svelte/transition';
+	import { db } from '$lib/firebase';
+	import { doc, getDoc } from 'firebase/firestore';
+	import IOS from '$lib/assets/ios.png';
+	import Android from '$lib/assets/android.png';
 
-	const POILS_PER_SCAN = 10;
+	const downloadLinks = {
+		ios: 'https://apps.apple.com/fr/app/le-poilu-officiel/id6759300549',
+		android: 'https://play.google.com/store/apps/details?id=com.gralypho.lepoilu'
+	};
 
 	$: sponsorId = $page.params.sponsorId;
 
 	let loading = true;
-	let user = null;
 	let sponsor = null;
-	let status = 'idle'; // 'idle' | 'need_login' | 'not_found' | 'already_scanned' | 'success' | 'error'
-	let errorMsg = '';
-	let newBalance = 0;
 
-	function getTodayKey() {
-		const now = new Date();
-		const y = now.getFullYear();
-		const m = String(now.getMonth() + 1).padStart(2, '0');
-		const d = String(now.getDate()).padStart(2, '0');
-		return `${y}-${m}-${d}`;
-	}
-
-	onMount(() => {
-		const unsubscribe = auth.onAuthStateChanged(async (u) => {
-			user = u && !u.isAnonymous ? u : null;
-			await processScan();
-		});
-		return unsubscribe;
-	});
-
-	async function processScan() {
-		loading = true;
-		errorMsg = '';
-
+	onMount(async () => {
 		try {
-			// 1. Load sponsor info
-			const sponsorRef = doc(db, 'Sponsors', sponsorId);
-			const sponsorSnap = await getDoc(sponsorRef);
-
-			if (!sponsorSnap.exists()) {
-				status = 'not_found';
-				loading = false;
-				return;
+			const sponsorSnap = await getDoc(doc(db, 'Sponsors', sponsorId));
+			if (sponsorSnap.exists()) {
+				sponsor = { id: sponsorSnap.id, ...sponsorSnap.data() };
 			}
-
-			sponsor = { id: sponsorSnap.id, ...sponsorSnap.data() };
-
-			// 2. Require a real user account to credit Poils
-			if (!user) {
-				status = 'need_login';
-				loading = false;
-				return;
-			}
-
-			// 3. Record scan (no daily limit for now)
-			const today = getTodayKey();
-			await addDoc(collection(db, 'PoilsScans'), {
-				userId: user.uid,
-				userEmail: user.email || '',
-				sponsorId,
-				sponsorName: sponsor.businessName || '',
-				poilsEarned: POILS_PER_SCAN,
-				dateKey: today,
-				createdAt: serverTimestamp()
-			});
-
-			// 5. Credit user Poils & totalPoils
-			const userRef = doc(db, 'Users', user.uid);
-			await setDoc(
-				userRef,
-				{
-					poils: increment(POILS_PER_SCAN),
-					totalPoils: increment(POILS_PER_SCAN),
-					updatedAt: serverTimestamp()
-				},
-				{ merge: true }
-			);
-
-			// 6. Increment sponsor scan counter (best-effort)
-			try {
-				await updateDoc(sponsorRef, {
-					poilsScansCount: increment(1)
-				});
-			} catch (e) {
-				console.warn('Could not increment sponsor scan count:', e);
-			}
-
-			const updatedUser = await getDoc(userRef);
-			newBalance = updatedUser.exists() ? updatedUser.data()?.poils || POILS_PER_SCAN : POILS_PER_SCAN;
-			status = 'success';
 		} catch (err) {
-			console.error('Erreur scan Poils:', err);
-			errorMsg = "Une erreur s'est produite lors de la validation. Veuillez réessayer.";
-			status = 'error';
+			console.error('Erreur chargement commerce:', err);
 		} finally {
 			loading = false;
 		}
-	}
+	});
 </script>
 
 <svelte:head>
-	<title>Validation Poils — Le Poilu</title>
+	<title>Gagnez des Poils sur l'app — Le Poilu</title>
 </svelte:head>
 
 <main class="scan-page">
@@ -120,76 +40,41 @@
 		{#if loading}
 			<div class="scan-loading">
 				<i class="fa-solid fa-spinner fa-spin"></i>
-				<p>Validation de votre passage en cours...</p>
+				<p>Chargement...</p>
 			</div>
-		{:else if status === 'not_found'}
-			<div class="scan-icon error">
-				<i class="fa-solid fa-circle-xmark"></i>
-			</div>
-			<h1>Commerce introuvable</h1>
-			<p class="scan-desc">Ce QR Code ne correspond à aucune vitrine active sur Le Poilu.</p>
-			<a href="/carnet" class="btn-main">Découvrir Les Vitrines</a>
-		{:else if status === 'need_login'}
+		{:else}
 			<div class="scan-icon orange">
-				<i class="fa-solid fa-qrcode"></i>
+				<i class="fa-solid fa-mobile-screen-button"></i>
 			</div>
-			<span class="shop-badge">{sponsor?.businessName}</span>
-			<h1>Gagnez +{POILS_PER_SCAN} Poils !</h1>
+
+			{#if sponsor}
+				<span class="shop-badge">{sponsor.businessName}</span>
+			{/if}
+
+			<h1>Gagnez +10 Poils dans l'application Le Poilu !</h1>
 			<p class="scan-desc">
-				Connectez-vous ou créez votre compte gratuit en 30 secondes pour créditer vos
-				<strong>{POILS_PER_SCAN} Poils</strong> chez <strong>{sponsor?.businessName}</strong>.
+				Pour valider votre passage et cumuler vos <strong>Poils</strong>, scannez ce QR Code
+				directement depuis l'application mobile <strong>Le Poilu</strong>.
 			</p>
+
 			{#if sponsor?.promoOffer}
 				<div class="offer-box">
 					<span class="offer-label">Offre du commerçant</span>
 					<p>{sponsor.promoOffer}</p>
 				</div>
 			{/if}
-			<a href={`/compte?redirect=${encodeURIComponent(`/scan/${sponsorId}`)}`} class="btn-main">
-				Me connecter / Créer un compte
-			</a>
-		{:else if status === 'success'}
-			<div class="scan-icon success" in:fade>
-				<i class="fa-solid fa-circle-check"></i>
+
+			<p class="download-label">Téléchargez gratuitement l'application :</p>
+			<div class="store-buttons">
+				<a href={downloadLinks.ios} target="_blank" rel="noopener noreferrer">
+					<img src={IOS} alt="Télécharger sur l'App Store" />
+				</a>
+				<a href={downloadLinks.android} target="_blank" rel="noopener noreferrer">
+					<img src={Android} alt="Télécharger sur Google Play" />
+				</a>
 			</div>
-			<span class="poils-gained">+{POILS_PER_SCAN} POILS GAGNÉS !</span>
-			<h1>Passage validé chez {sponsor?.businessName}</h1>
-			{#if sponsor?.promoOffer}
-				<div class="offer-box active">
-					<span class="offer-label">Présentez cet écran en caisse</span>
-					<p>{sponsor.promoOffer}</p>
-				</div>
-			{/if}
-			<div class="balance-pill">
-				Votre nouveau solde : <strong>{newBalance} Poils</strong>
-			</div>
-			<div class="scan-actions">
-				<a href="/compte" class="btn-main">Voir mes Poils & récompenses</a>
-				<a href="/carnet" class="btn-ghost">Retour aux Vitrines</a>
-			</div>
-		{:else if status === 'already_scanned'}
-			<div class="scan-icon info">
-				<i class="fa-solid fa-clock"></i>
-			</div>
-			<h1>Déjà validé aujourd'hui</h1>
-			<p class="scan-desc">
-				Vous avez déjà gagné vos Poils chez <strong>{sponsor?.businessName}</strong> aujourd'hui.
-				Revenez demain ou scannez un autre commerçant du Carnet !
-			</p>
-			<div class="balance-pill">
-				Votre solde actuel : <strong>{newBalance} Poils</strong>
-			</div>
-			<div class="scan-actions">
-				<a href="/compte" class="btn-main">Voir mon compte</a>
-				<a href="/carnet" class="btn-ghost">Voir les autres commerçants</a>
-			</div>
-		{:else}
-			<div class="scan-icon error">
-				<i class="fa-solid fa-triangle-exclamation"></i>
-			</div>
-			<h1>Oups…</h1>
-			<p class="scan-desc">{errorMsg}</p>
-			<button type="button" class="btn-main" on:click={processScan}>Réessayer</button>
+
+			<a href="/les-poils" class="learn-more">En savoir plus sur Les Poils →</a>
 		{/if}
 	</div>
 </main>
@@ -233,40 +118,26 @@
 		display: flex;
 		align-items: center;
 		justify-content: center;
-		font-size: 2.2rem;
+		font-size: 2rem;
 		margin: 0 auto 1.25rem;
-	}
-
-	.scan-icon.success { background: #ecfdf5; color: #10b981; }
-	.scan-icon.orange { background: #fff7ed; color: #ff6101; }
-	.scan-icon.info { background: #eff6ff; color: #2563eb; }
-	.scan-icon.error { background: #fef2f2; color: #ef4444; }
-
-	.shop-badge,
-	.poils-gained {
-		display: inline-block;
-		font-weight: 900;
-		font-size: 0.85rem;
-		letter-spacing: 0.8px;
-		padding: 0.35rem 1rem;
-		border-radius: 999px;
-		margin-bottom: 0.9rem;
+		background: #fff7ed;
+		color: #ff6101;
 	}
 
 	.shop-badge {
+		display: inline-block;
+		font-weight: 900;
+		font-size: 0.85rem;
+		padding: 0.35rem 1rem;
+		border-radius: 999px;
+		margin-bottom: 0.9rem;
 		background: #f1f5f9;
 		color: #1e293b;
 	}
 
-	.poils-gained {
-		background: #fff7ed;
-		color: #ff6101;
-		border: 1px solid #fed7aa;
-	}
-
 	h1 {
 		font-family: var(--FFTitle);
-		font-size: 1.7rem;
+		font-size: 1.65rem;
 		font-weight: 900;
 		color: #1e293b;
 		margin: 0 0 0.75rem;
@@ -288,11 +159,6 @@
 		margin-bottom: 1.5rem;
 	}
 
-	.offer-box.active {
-		background: #f0fdf4;
-		border-color: #34d399;
-	}
-
 	.offer-label {
 		display: block;
 		font-size: 0.72rem;
@@ -303,10 +169,6 @@
 		margin-bottom: 0.3rem;
 	}
 
-	.offer-box.active .offer-label {
-		color: #059669;
-	}
-
 	.offer-box p {
 		margin: 0;
 		font-weight: 800;
@@ -314,51 +176,40 @@
 		font-size: 1rem;
 	}
 
-	.balance-pill {
-		background: #f8fafc;
-		border: 1px solid #e2e8f0;
-		border-radius: 14px;
-		padding: 0.85rem 1rem;
-		margin-bottom: 1.5rem;
-		color: #334155;
-		font-size: 0.95rem;
-	}
-
-	.balance-pill strong {
-		color: #ff6101;
-		font-size: 1.1rem;
-	}
-
-	.scan-actions {
-		display: flex;
-		flex-direction: column;
-		gap: 0.75rem;
-	}
-
-	.btn-main {
-		display: inline-block;
-		width: 100%;
-		background: #ff6101;
-		color: white;
-		font-weight: 800;
-		padding: 1rem 1.5rem;
-		border-radius: 999px;
-		text-decoration: none;
-		border: none;
-		cursor: pointer;
-		font-size: 1rem;
-		box-sizing: border-box;
-	}
-
-	.btn-ghost {
-		display: inline-block;
-		width: 100%;
-		background: #f1f5f9;
-		color: #334155;
+	.download-label {
 		font-weight: 700;
-		padding: 0.9rem 1.5rem;
-		border-radius: 999px;
+		color: #1e293b;
+		font-size: 0.9rem;
+		margin: 0 0 0.9rem;
+	}
+
+	.store-buttons {
+		display: flex;
+		justify-content: center;
+		gap: 0.85rem;
+		flex-wrap: wrap;
+		margin-bottom: 1.5rem;
+	}
+
+	.store-buttons img {
+		height: 46px;
+		width: auto;
+		border-radius: 8px;
+		transition: transform 0.2s;
+	}
+
+	.store-buttons img:hover {
+		transform: scale(1.04);
+	}
+
+	.learn-more {
+		color: #ff6101;
+		font-weight: 700;
+		font-size: 0.9rem;
 		text-decoration: none;
-		box-sizing: border-box;
+	}
+
+	.learn-more:hover {
+		text-decoration: underline;
 	}
 </style>

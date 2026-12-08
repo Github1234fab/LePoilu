@@ -70,13 +70,13 @@
 	}
 
 	.poils-frame-border.nav-variant {
-		border-width: 10px 13px;
+		border-width: 6px 8px;
 	}
 
 	.poils-frame-inner.nav-variant {
 		background: #ffffff;
-		margin: -3px -4px;
-		padding: 0.15rem 0.45rem;
+		margin: -2px -3px;
+		padding: 0.1rem 0.35rem;
 		border-radius: 6px;
 		font-size: 0.92rem;
 		white-space: nowrap;
